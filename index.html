@@ -25,7 +25,6 @@
       padding-bottom: 84px;
     }
 
-    /* Splash */
     #splash {
       position: fixed; inset: 0; background: #fff; z-index: 100;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
@@ -40,7 +39,6 @@
     }
     @keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
 
-    /* Header */
     .topbar {
       position: sticky; top: 0; z-index: 20;
       background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
@@ -58,9 +56,7 @@
       margin-top: 10px; display: flex; align-items: center; gap: 8px;
       background: #f1f5f9; border-radius: 14px; padding: 9px 12px;
     }
-    .search input {
-      border: none; background: transparent; width: 100%; font-size: 14px; outline: none; color: var(--text);
-    }
+    .search input { border: none; background: transparent; width: 100%; font-size: 14px; outline: none; color: var(--text); }
 
     .container { max-width: 560px; margin: 0 auto; padding: 10px 14px; }
     .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
@@ -72,11 +68,7 @@
     .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
     .chip-country { border-radius: 999px; padding: 6px 13px; font-size: 12.5px; font-weight: 600; }
 
-    /* Carousel */
-    .carousel {
-      display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
-      scrollbar-width: none; margin: 4px 0 8px;
-    }
+    .carousel { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 4px 0 8px; }
     .carousel::-webkit-scrollbar { display: none; }
     .slide {
       flex: 0 0 100%; scroll-snap-align: start; position: relative;
@@ -95,8 +87,7 @@
     .slide-meta { font-size: 13px; opacity: .95; margin-top: 2px; }
     .slide-arrow {
       position: absolute; right: 14px; bottom: 16px; width: 34px; height: 34px;
-      border-radius: 999px; border: none; background: rgba(255,255,255,.92);
-      font-size: 18px; font-weight: 700; cursor: pointer;
+      border-radius: 999px; border: none; background: rgba(255,255,255,.92); font-size: 18px; font-weight: 700; cursor: pointer;
     }
     .dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
     .dot { width: 7px; height: 7px; border-radius: 999px; background: #cbd5e1; }
@@ -111,7 +102,6 @@
     }
     .sort-btn.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    /* Grid */
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -125,8 +115,7 @@
     }
     .heart {
       position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
-      border-radius: 999px; border: none; background: rgba(255,255,255,.94);
-      font-size: 15px; cursor: pointer;
+      border-radius: 999px; border: none; background: rgba(255,255,255,.94); font-size: 15px; cursor: pointer;
     }
     .days-tag {
       position: absolute; left: 8px; bottom: 8px; background: var(--orange);
@@ -139,11 +128,7 @@
     .price-val { font-size: 17px; font-weight: 900; }
     .price-unit { font-size: 11px; color: var(--muted); }
 
-    /* Detail */
-    #detail {
-      position: fixed; inset: 0; background: var(--bg); z-index: 60;
-      display: none; overflow-y: auto; padding-bottom: 96px;
-    }
+    #detail { position: fixed; inset: 0; background: var(--bg); z-index: 60; display: none; overflow-y: auto; padding-bottom: 96px; }
     #detail.open { display: block; }
     .detail-top {
       position: sticky; top: 0; z-index: 5; background: #fff;
@@ -153,22 +138,13 @@
     .detail-media { width: 100%; height: 235px; object-fit: cover; display: block; background: #0f172a; }
     .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin: 12px 14px; }
     .action-row { display: flex; gap: 8px; margin-top: 10px; }
-    .ghost-btn {
-      flex: 1; border: 1px solid var(--border); background: #fff; border-radius: 12px;
-      padding: 9px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
+    .ghost-btn { flex: 1; border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .guests-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-    .g-btn {
-      border: 1.5px solid var(--border); background: #fff; border-radius: 12px;
-      padding: 10px; font-weight: 700; font-size: 13px; cursor: pointer;
-    }
+    .g-btn { border: 1.5px solid var(--border); background: #fff; border-radius: 12px; padding: 10px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .g-btn.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
     .total-num { font-size: 28px; font-weight: 900; margin-top: 12px; }
     .flight-list { display: grid; gap: 8px; margin-top: 8px; }
-    .flight-card {
-      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
-      background: #fff; text-align: left; cursor: pointer; width: 100%;
-    }
+    .flight-card { border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px; background: #fff; text-align: left; cursor: pointer; width: 100%; }
     .flight-card.active { border-color: var(--blue); background: var(--blue-soft); }
     .flight-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
     .flight-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -184,23 +160,16 @@
     .cb-btn { flex: 1; border: 1px solid var(--blue); background: var(--blue-soft); color: var(--blue); border-radius: 12px; font-weight: 700; cursor: pointer; }
     .book-btn { flex: 1.25; border: none; background: var(--blue); color: #fff; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
 
-    #modal {
-      position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 90;
-      display: none; align-items: flex-end;
-    }
+    #modal { position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 90; display: none; align-items: flex-end; }
     #modal.open { display: flex; }
     .sheet { width: 100%; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px 26px; }
     .sheet input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px; margin-top: 8px; }
 
     .nav {
       position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 0; z-index: 40;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr); padding: 6px 0; z-index: 40;
     }
-    .nav button {
-      border: none; background: transparent; display: flex; flex-direction: column;
-      align-items: center; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 600; cursor: pointer;
-    }
+    .nav button { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 600; cursor: pointer; }
     .nav button.active { color: var(--blue); font-weight: 800; }
     .empty { text-align: center; color: var(--muted); padding: 42px 16px; grid-column: 1 / -1; }
   </style>
@@ -301,47 +270,29 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const FALLBACK_TOURS = [
-      {
-        id: "istanbul",
-        country: "Turkiya",
-        title: "Istanbul kruiz turi",
-        date: "2-yanvar, 2027",
-        nights: "7 kecha",
-        daysLeft: "Yaqin sana",
-        cat: ["shahar", "ekskursiya"],
-        price: 830,
-        media: "images/istanbul.jpg",
-        type: "image",
-        hotel: "Kruiz layneri • 3 mahal ovqat",
-        flights: [{ label: "2-yanvar, 2027", route: "TAS → IST" }],
-        includes: ["7 kecha kemada yashash", "Kuniga 3 mahal ovqatlanish", "Shou dasturlari", "Fitnes zali va basseyn"],
-        excludes: ["Aviaparvoz Toshkent-Istanbul-Toshkent", "Transfer xizmati"],
-        places: ["Bosfor bo‘g‘ozi", "Sultonahmet maydoni"]
-      }
-    ];
-
     function normalizeTours(rawList) {
       if (!Array.isArray(rawList) || !rawList.length) return [];
       return rawList.map((t, i) => {
         const title = t.title || t.name || `Tur ${i + 1}`;
         const media = (t.media || t.img || "").trim();
         const isVideo = t.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(media);
+        const rawDays = String(t.days || t.nights || "").trim();
+        const nights = rawDays && !/kun|kecha/i.test(rawDays) ? `${rawDays} kun` : rawDays;
         return {
           id: t.id || `t_${i}`,
           country: t.country || "Dunyo",
           title,
-          date: (Array.isArray(t.flights) && t.flights[0]) ? (t.flights[0].label || t.flights[0]) : (t.date || t.days || ""),
-          nights: t.days ? `${t.days} kun` : (t.nights || ""),
+          date: (Array.isArray(t.flights) && t.flights[0]) ? (t.flights[0].label || t.flights[0]) : (t.date || nights),
+          nights,
           daysLeft: t.daysLeft || "Mavjud",
-          cat: Array.isArray(t.cat) && t.cat.length ? t.cat : ["shahar"],
+          cat: Array.isArray(t.cat) && t.cat.length ? t.cat : ["all"],
           price: Number(t.price) || 0,
           media,
           type: isVideo ? "video" : "image",
           hotel: t.hotel || "Mehmonxona / dastur tafsiloti aniqlashtiriladi",
           flights: Array.isArray(t.flights) && t.flights.length
             ? t.flights.map(f => typeof f === "string" ? { label: f, route: "Toshkentdan jo‘nash" } : f)
-            : [{ label: t.days || "Sana kelishiladi", route: "Toshkentdan jo‘nash" }],
+            : [{ label: nights || "Sana kelishiladi", route: "Toshkentdan jo‘nash" }],
           includes: Array.isArray(t.includes) ? t.includes : [],
           excludes: Array.isArray(t.excludes) ? t.excludes : [],
           places: Array.isArray(t.places) ? t.places : []
@@ -356,7 +307,6 @@
     }
 
     let TOURS = readToursFromUrl();
-    if (!TOURS.length) TOURS = FALLBACK_TOURS;
 
     const CATS = [
       { id: "all", label: "Hammasi", icon: "🗂️" },
@@ -372,23 +322,18 @@
     function mediaTag(t, cls) {
       const fb = makeFallback(t.title, t.country);
       if (!t.media) return `<img class="${cls}" src="${fb}" alt="${t.title}">`;
-      if (t.type === "video") {
-        return `<video class="${cls}" src="${t.media}" autoplay loop muted playsinline poster="${fb}"></video>`;
-      }
+      if (t.type === "video") return `<video class="${cls}" src="${t.media}" autoplay loop muted playsinline poster="${fb}"></video>`;
       return `<img class="${cls}" src="${t.media}" onerror="this.src='${fb}'" alt="${t.title}">`;
     }
 
     let state = {
       cat: "all", country: "Barcha davlatlar", sort: "date", query: "",
-      activeTour: TOURS[0], guests: 2, flightIdx: 0, actionType: "booking", cyrl: false,
+      activeTour: TOURS[0] || null, guests: 2, flightIdx: 0, actionType: "booking", cyrl: false,
       favs: JSON.parse(localStorage.getItem("365_favs") || "[]"),
       orders: JSON.parse(localStorage.getItem("365_orders") || "[]"),
     };
 
-    function getCountries() {
-      const set = new Set(TOURS.map(t => t.country).filter(Boolean));
-      return ["Barcha davlatlar", ...set];
-    }
+    function getCountries() { return ["Barcha davlatlar", ...new Set(TOURS.map(t => t.country).filter(Boolean))]; }
 
     function filtered() {
       let arr = TOURS.filter(t => {
@@ -407,15 +352,16 @@
       catEl.innerHTML = CATS.map(c => `<button class="chip ${state.cat === c.id ? "active" : ""}" data-cat="${c.id}" type="button">${c.icon} ${c.label}</button>`).join("");
       catEl.querySelectorAll("button").forEach(b => b.onclick = () => { state.cat = b.dataset.cat; render(); });
 
-      const countries = getCountries();
       const cEl = document.getElementById("country-chips");
-      cEl.innerHTML = countries.map(c => `<button class="chip chip-country ${state.country === c ? "active" : ""}" data-c="${c}" type="button">${c}</button>`).join("");
+      cEl.innerHTML = getCountries().map(c => `<button class="chip chip-country ${state.country === c ? "active" : ""}" data-c="${c}" type="button">${c}</button>`).join("");
       cEl.querySelectorAll("button").forEach(b => b.onclick = () => { state.country = b.dataset.c; render(); });
     }
 
     function renderCarousel() {
-      const list = filtered().length ? filtered() : TOURS;
+      const list = filtered();
       const el = document.getElementById("carousel");
+      const dots = document.getElementById("dots");
+      if (!list.length) { el.innerHTML = ""; dots.innerHTML = ""; return; }
       el.innerHTML = list.map((t, i) => `
         <div class="slide" data-id="${t.id}">
           ${mediaTag(t, "")}
@@ -427,7 +373,7 @@
           <button class="slide-arrow" data-next="${(i + 1) % list.length}" type="button">›</button>
         </div>
       `).join("");
-      el.querySelectorAll(".slide-arrow").forEach(btn => btn.onclick = (e) => {
+      el.querySelectorAll(".slide-arrow").forEach(btn => btn.onclick = e => {
         e.stopPropagation();
         el.scrollTo({ left: Number(btn.dataset.next) * el.clientWidth, behavior: "smooth" });
       });
@@ -435,7 +381,6 @@
         const tour = TOURS.find(x => x.id === s.dataset.id);
         if (tour) openDetail(tour);
       });
-      const dots = document.getElementById("dots");
       dots.innerHTML = list.map((_, i) => `<span class="dot ${i === 0 ? "active" : ""}"></span>`).join("");
       el.onscroll = () => {
         const idx = Math.round(el.scrollLeft / Math.max(1, el.clientWidth));
@@ -446,7 +391,7 @@
     function renderGrid() {
       const list = filtered();
       const el = document.getElementById("grid");
-      if (!list.length) { el.innerHTML = `<div class="empty">Mos tur topilmadi</div>`; return; }
+      if (!list.length) { el.innerHTML = `<div class="empty">Hozircha turlar yo‘q. /admin orqali qo‘shing.</div>`; return; }
       el.innerHTML = list.map(t => {
         const fav = state.favs.includes(t.id);
         return `
@@ -465,7 +410,7 @@
           </div>
         `;
       }).join("");
-      el.querySelectorAll(".heart").forEach(b => b.onclick = (e) => {
+      el.querySelectorAll(".heart").forEach(b => b.onclick = e => {
         e.stopPropagation();
         const id = b.dataset.fav;
         state.favs = state.favs.includes(id) ? state.favs.filter(x => x !== id) : [...state.favs, id];
@@ -478,8 +423,9 @@
       });
     }
 
+    // 35% ustama o'chirilgan: aniq narx * odam soni
     function calcTotal(tour, guests) {
-      return guests === 1 ? Math.round(tour.price * 1.35) : tour.price * guests;
+      return tour.price * guests;
     }
 
     function openDetail(tour) {
@@ -492,6 +438,7 @@
 
     function renderDetail() {
       const t = state.activeTour;
+      if (!t) return;
       const total = calcTotal(t, state.guests);
       const flights = t.flights || [];
       const activeFlight = flights[state.flightIdx] || flights[0] || { label: t.date, route: "" };
@@ -520,7 +467,6 @@
         <div class="panel"><strong>Mehmonxona</strong><div style="margin-top:6px;font-size:14px">${t.hotel}</div></div>
         <div class="panel"><strong>Narxga kiritilgan</strong><ul class="list">${t.includes.map(x => `<li class="inc-item">✓ ${x}</li>`).join("") || "<li>—</li>"}</ul></div>
         <div class="panel"><strong>Narxga kiritilmagan</strong><ul class="list">${t.excludes.map(x => `<li class="exc-item">✕ ${x}</li>`).join("") || "<li>—</li>"}</ul></div>
-        ${t.places.length ? `<div class="panel"><strong>Ko‘riladigan joylar</strong><ul class="list">${t.places.map(x => `<li>• ${x}</li>`).join("")}</ul></div>` : ""}
       `;
       document.querySelectorAll(".g-btn").forEach(b => b.onclick = () => { state.guests = Number(b.dataset.g); renderDetail(); });
       document.querySelectorAll(".flight-card").forEach(b => b.onclick = () => { state.flightIdx = Number(b.dataset.f); renderDetail(); });
@@ -533,6 +479,7 @@
     }
 
     function openModal(type) {
+      if (!state.activeTour) return;
       state.actionType = type;
       const t = state.activeTour;
       const f = (t.flights && t.flights[state.flightIdx]) || { label: t.date };
@@ -559,13 +506,13 @@
     document.getElementById("back").onclick = () => document.getElementById("detail").classList.remove("open");
     document.getElementById("book-btn").onclick = () => openModal("booking");
     document.getElementById("cb-btn").onclick = () => openModal("callback");
-    document.getElementById("open-cb-sheet").onclick = () => { state.activeTour = TOURS[0]; openModal("callback"); };
+    document.getElementById("open-cb-sheet").onclick = () => { if (TOURS[0]) { state.activeTour = TOURS[0]; openModal("callback"); } };
     document.getElementById("call-btn").onclick = () => alert("Operator: +998 71 200 03 65");
     document.getElementById("modal-cancel").onclick = () => document.getElementById("modal").classList.remove("open");
     document.getElementById("modal-send").onclick = () => {
       const name = document.getElementById("inp-name").value.trim();
       const phone = document.getElementById("inp-phone").value.trim();
-      if (!name || !phone) return alert("Ism va telefon raqamni kiriting.");
+      if (!name || !phone || !state.activeTour) return alert("Ism va telefon raqamni kiriting.");
       const t = state.activeTour;
       const f = (t.flights && t.flights[state.flightIdx]) || { label: t.date, route: "" };
       const record = { action: state.actionType, tour: t.title, date: `${f.label} (${f.route})`, guests: state.guests, price: `$${calcTotal(t, state.guests)}`, name, phone };
