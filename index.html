@@ -12,243 +12,171 @@
       --text: #0f172a;
       --muted: #64748b;
       --blue: #1d6fe8;
-      --blue-soft: #eaf2ff;
-      --orange: #f97316;
       --border: #e5e7eb;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 82px;
+      padding-bottom: 80px;
     }
     .topbar {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(255,255,255,.96); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 10px 14px 12px;
+      background: #fff; border-bottom: 1px solid var(--border);
+      padding: 12px 14px; display: flex; align-items: center; justify-content: space-between;
     }
-    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
     .greet { font-size: 18px; font-weight: 800; }
-    .sub-greet { font-size: 12px; color: var(--muted); }
-    .lang-pill {
-      border: 1px solid var(--border); background: #fff; color: var(--text);
-      border-radius: 999px; padding: 6px 12px; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    .lang-btn {
+      border: 1px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 6px 12px; font-weight: 700; cursor: pointer;
     }
-    .search {
-      margin-top: 10px; display: flex; align-items: center; gap: 8px;
-      background: #f1f5f9; border-radius: 14px; padding: 9px 12px;
-    }
-    .search input { border: none; background: transparent; width: 100%; font-size: 14px; outline: none; color: var(--text); }
-    .container { max-width: 560px; margin: 0 auto; padding: 10px 14px; }
-    .chips { display: flex; gap: 8px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip {
-      flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--text);
-      border-radius: 14px; padding: 8px 14px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .container { max-width: 560px; margin: 0 auto; padding: 12px 14px; }
     .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
     }
-    .thumb { position: relative; height: 128px; background: #e2e8f0; }
+    .thumb { height: 120px; background: linear-gradient(135deg, #1d6fe8, #0ea5e9); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 18px; }
     .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
-    .card-title { font-size: 14px; font-weight: 800; }
-    .card-sub { font-size: 11.5px; color: var(--muted); }
-    .price-val { font-size: 17px; font-weight: 900; margin-top: auto; }
-    .empty { text-align: center; color: var(--muted); padding: 48px 16px; font-size: 14px; }
+    .card-title { font-size: 15px; font-weight: 800; }
+    .card-sub { font-size: 12px; color: var(--muted); }
+    .price { font-size: 17px; font-weight: 900; margin-top: auto; color: var(--blue); }
 
     #detail {
       position: fixed; inset: 0; background: var(--bg); z-index: 60;
-      display: none; overflow-y: auto; padding-bottom: 92px;
+      display: none; overflow-y: auto; padding-bottom: 90px;
     }
     #detail.open { display: block; }
     .detail-top { position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--border); padding: 12px 14px; display: flex; gap: 10px; align-items: center; }
-    .back { border: none; background: #f1f5f9; border-radius: 10px; padding: 6px 11px; font-weight: 700; cursor: pointer; }
+    .back { border: none; background: #f1f5f9; border-radius: 10px; padding: 6px 12px; font-weight: 700; cursor: pointer; }
     .panel { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin: 12px 14px; }
-    .list { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 13.5px; line-height: 1.75; }
+    .list { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 14px; line-height: 1.75; }
     .inc { color: #0f766e; }
     .exc { color: #b91c1c; }
-    .detail-bar {
-      position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
-      border-top: 1px solid var(--border); padding: 10px 14px; display: flex; gap: 8px; z-index: 70;
-    }
-    .book-btn { flex: 1; border: none; background: var(--blue); color: #fff; border-radius: 12px; padding: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
+    .bar { position: fixed; left: 0; right: 0; bottom: 0; background: #fff; border-top: 1px solid var(--border); padding: 10px 14px; }
+    .btn { width: 100%; border: none; background: var(--blue); color: #fff; border-radius: 12px; padding: 13px; font-weight: 800; font-size: 15px; cursor: pointer; }
 
     #modal { position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 90; display: none; align-items: flex-end; }
     #modal.open { display: flex; }
-    .sheet { width: 100%; background: #fff; border-radius: 22px 22px 0 0; padding: 18px 16px 26px; }
+    .sheet { width: 100%; background: #fff; border-radius: 20px 20px 0 0; padding: 18px 16px 26px; }
     .sheet input { width: 100%; padding: 12px; border-radius: 12px; border: 1px solid var(--border); font-size: 14px; margin-top: 8px; }
     .row { display: flex; gap: 8px; margin-top: 12px; }
-    .ghost { flex: 1; border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 11px; font-weight: 700; cursor: pointer; }
-
-    .nav {
-      position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
-      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr);
-      padding: 6px 0; z-index: 40;
-    }
-    .nav button { border: none; background: transparent; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 600; cursor: pointer; }
-    .nav button.active { color: var(--blue); font-weight: 800; }
+    .ghost { flex: 1; border: 1px solid var(--border); background: #fff; border-radius: 12px; padding: 12px; font-weight: 700; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div class="top-row">
-      <div>
-        <div class="greet" id="greet">Salom, Murodbek</div>
-        <div class="sub-greet">365 Travel</div>
-      </div>
-      <button class="lang-pill" id="lang-btn" type="button">Қирилл</button>
-    </div>
-    <div class="search">
-      <span>🔍</span>
-      <input id="search" type="search" placeholder="Tur qidirish..." />
-    </div>
+    <div class="greet" id="greet">Salom, Murodbek</div>
+    <button class="lang-btn" id="lang-btn" type="button">Қирилл</button>
   </div>
 
-  <div class="container" id="tab-catalog">
-    <div class="chips" id="cat-chips"></div>
+  <div class="container">
     <div class="grid" id="grid"></div>
-  </div>
-  <div class="container" id="tab-orders" style="display:none"></div>
-  <div class="container" id="tab-contact" style="display:none">
-    <div class="panel"><strong>Aloqa</strong><p style="color:var(--muted);font-size:13.5px">Buyurtma qoldirish uchun turni tanlang.</p></div>
   </div>
 
   <div id="detail">
     <div class="detail-top">
       <button class="back" id="back" type="button">←</button>
-      <strong id="detail-title">Tur</strong>
+      <strong id="d-title">Tur</strong>
     </div>
-    <div id="detail-body"></div>
-    <div class="detail-bar">
-      <button class="book-btn" id="open-book" type="button">Bron qilish</button>
-    </div>
+    <div id="d-body"></div>
+    <div class="bar"><button class="btn" id="open-modal" type="button">Bron qilish</button></div>
   </div>
 
   <div id="modal">
     <div class="sheet">
       <strong>Bronni tasdiqlash</strong>
-      <input id="inp-name" type="text" placeholder="Ismingiz" />
-      <input id="inp-phone" type="tel" placeholder="Telefon (+998...)" />
+      <input id="name" type="text" placeholder="Ismingiz" />
+      <input id="phone" type="tel" placeholder="Telefon (+998...)" />
       <div class="row">
         <button class="ghost" id="cancel" type="button">Bekor</button>
-        <button class="book-btn" id="send" type="button">Yuborish</button>
+        <button class="btn" id="send" type="button">Yuborish</button>
       </div>
     </div>
   </div>
-
-  <nav class="nav">
-    <button class="active" data-tab="catalog" type="button">🗂️<span>Katalog</span></button>
-    <button data-tab="orders" type="button">🧾<span>Bronlarim</span></button>
-    <button data-tab="contact" type="button">🎧<span>Aloqa</span></button>
-  </nav>
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    const CATS = [
-      { id: "all", label: "Hammasi" },
-      { id: "plyaj", label: "Plyaj" },
-      { id: "shahar", label: "Shahar" },
-      { id: "ekskursiya", label: "Ekskursiya" },
+    // FAQAT SHU YERGA O'Z TURINGNI YOZ:
+    const TOURS = [
+      {
+        id: "istanbul",
+        name: "Istanbul",
+        days: "7 kun",
+        price: 830,
+        media: "", // rasm bo'lsa: "images/istanbul.jpg", video bo'lsa: "images/istanbul.mp4"
+        type: "image",
+        flights: ["2-yanvar"],
+        includes: [
+          "7 kecha kemada yashash",
+          "Kuniga 3 mahal ovqatlanish",
+          "Shou dasturlari",
+          "Fitnes zali va basseyn"
+        ],
+        excludes: [
+          "Aviaparvoz Toshkent-Istanbul-Toshkent",
+          "Transfer xizmati"
+        ]
+      }
     ];
 
-    let TOURS = [];
-    let state = { cat: "all", query: "", active: null, cyrl: false };
+    let active = null;
+    let cyrl = false;
 
-    async function loadTours() {
-      try {
-        const res = await fetch("tours.json?v=" + Date.now());
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data)) TOURS = data;
-        }
-      } catch (e) {}
-      renderChips();
-      renderGrid();
-    }
-
-    function renderChips() {
-      const el = document.getElementById("cat-chips");
-      el.innerHTML = CATS.map(c =>
-        `<button class="chip ${state.cat === c.id ? "active" : ""}" data-c="${c.id}" type="button">${c.label}</button>`
-      ).join("");
-      el.querySelectorAll("button").forEach(b => b.onclick = () => {
-        state.cat = b.dataset.c;
-        renderChips();
-        renderGrid();
-      });
-    }
-
-    function renderGrid() {
-      const q = state.query.trim().toLowerCase();
-      const list = TOURS.filter(t => {
-        const okCat = state.cat === "all" || (t.cat || []).includes(state.cat);
-        const okQ = !q || (t.name || "").toLowerCase().includes(q);
-        return okCat && okQ;
-      });
+    function render() {
       const el = document.getElementById("grid");
-      if (!list.length) {
-        el.innerHTML = `<div class="empty" style="grid-column:1/-1">Hozircha turlar yo‘q. /admin orqali qo‘shing.</div>`;
-        return;
-      }
-      el.innerHTML = list.map(t => {
+      el.innerHTML = TOURS.map(t => {
         const media = t.type === "video" && t.media
           ? `<video src="${t.media}" muted autoplay loop playsinline></video>`
-          : (t.media ? `<img src="${t.media}" alt="${t.name}">` : "");
+          : (t.media ? `<img src="${t.media}" alt="${t.name}">` : t.name);
         return `
-          <div class="card" data-id="${t.id}">
+          <div class="card" onclick="openDetail('${t.id}')">
             <div class="thumb">${media}</div>
             <div class="card-body">
               <div class="card-title">${t.name}</div>
-              <div class="card-sub">${t.days || ""}</div>
-              <div class="price-val">$${t.price}</div>
+              <div class="card-sub">${t.days}</div>
+              <div class="price">$${t.price}</div>
             </div>
           </div>
         `;
       }).join("");
-      el.querySelectorAll(".card").forEach(c => c.onclick = () => openDetail(TOURS.find(x => x.id === c.dataset.id)));
     }
 
-    function openDetail(t) {
-      if (!t) return;
-      state.active = t;
-      document.getElementById("detail-title").textContent = t.name;
-      const inc = (t.includes || []).map(x => `<li class="inc">✓ ${x}</li>`).join("") || "<li>—</li>";
-      const exc = (t.excludes || []).map(x => `<li class="exc">✕ ${x}</li>`).join("") || "<li>—</li>";
-      const flights = (t.flights || []).map(x => `<li>✈️ ${x}</li>`).join("") || "<li>—</li>";
-      document.getElementById("detail-body").innerHTML = `
+    function openDetail(id) {
+      active = TOURS.find(x => x.id === id);
+      if (!active) return;
+      document.getElementById("d-title").textContent = active.name;
+      document.getElementById("d-body").innerHTML = `
         <div class="panel">
-          <h2 style="margin:0 0 6px">${t.name}</h2>
-          <div style="font-size:22px;font-weight:900">$${t.price}</div>
-          <div style="color:var(--muted);font-size:13px;margin-top:4px">${t.days || ""}</div>
+          <h2 style="margin:0 0 6px">${active.name}</h2>
+          <div style="font-size:22px;font-weight:900;color:var(--blue)">$${active.price}</div>
+          <div style="color:var(--muted);font-size:13px">${active.days}</div>
         </div>
-        <div class="panel"><strong>Uchish sanalari</strong><ul class="list">${flights}</ul></div>
-        <div class="panel"><strong>Narxga kiritilgan</strong><ul class="list">${inc}</ul></div>
-        <div class="panel"><strong>Narxga kiritilmagan</strong><ul class="list">${exc}</ul></div>
+        <div class="panel"><strong>Uchish sanalari</strong><ul class="list">${active.flights.map(x => `<li>✈️ ${x}</li>`).join("")}</ul></div>
+        <div class="panel"><strong>Narxga kiritilgan</strong><ul class="list">${active.includes.map(x => `<li class="inc">✓ ${x}</li>`).join("")}</ul></div>
+        <div class="panel"><strong>Narxga kiritilmagan</strong><ul class="list">${active.excludes.map(x => `<li class="exc">✕ ${x}</li>`).join("")}</ul></div>
       `;
       document.getElementById("detail").classList.add("open");
     }
 
-    document.getElementById("search").oninput = e => { state.query = e.target.value; renderGrid(); };
     document.getElementById("back").onclick = () => document.getElementById("detail").classList.remove("open");
-    document.getElementById("open-book").onclick = () => document.getElementById("modal").classList.add("open");
+    document.getElementById("open-modal").onclick = () => document.getElementById("modal").classList.add("open");
     document.getElementById("cancel").onclick = () => document.getElementById("modal").classList.remove("open");
     document.getElementById("send").onclick = () => {
-      const name = document.getElementById("inp-name").value.trim();
-      const phone = document.getElementById("inp-phone").value.trim();
-      if (!name || !phone || !state.active) return alert("Ism va telefonni kiriting.");
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      if (!name || !phone || !active) return alert("Ism va telefonni kiriting.");
       const payload = JSON.stringify({
-        tour: state.active.name,
-        price: `$${state.active.price}`,
-        date: (state.active.flights && state.active.flights[0]) || state.active.days || "",
-        name, phone
+        tour: active.name,
+        price: `$${active.price}`,
+        date: active.flights[0] || active.days,
+        name,
+        phone
       });
       document.getElementById("modal").classList.remove("open");
       if (tg && tg.sendData) tg.sendData(payload);
@@ -256,20 +184,12 @@
     };
 
     document.getElementById("lang-btn").onclick = () => {
-      state.cyrl = !state.cyrl;
-      document.getElementById("lang-btn").textContent = state.cyrl ? "Lotin" : "Қирилл";
-      document.getElementById("greet").textContent = state.cyrl ? "Салом, Муродбек" : "Salom, Murodbek";
+      cyrl = !cyrl;
+      document.getElementById("lang-btn").textContent = cyrl ? "Lotin" : "Қирилл";
+      document.getElementById("greet").textContent = cyrl ? "Салом, Муродбек" : "Salom, Murodbek";
     };
 
-    document.querySelectorAll(".nav button").forEach(btn => btn.onclick = () => {
-      document.querySelectorAll(".nav button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      ["catalog", "orders", "contact"].forEach(k => {
-        document.getElementById("tab-" + k).style.display = k === btn.dataset.tab ? "block" : "none";
-      });
-    });
-
-    loadTours();
+    render();
   </script>
 </body>
 </html>
