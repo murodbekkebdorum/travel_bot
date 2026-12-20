@@ -22,7 +22,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 78px;
+      padding-bottom: 82px;
     }
 
     /* Splash */
@@ -142,7 +142,7 @@
     /* Detail */
     #detail {
       position: fixed; inset: 0; background: var(--bg); z-index: 60;
-      display: none; overflow-y: auto; padding-bottom: 92px;
+      display: none; overflow-y: auto; padding-bottom: 96px;
     }
     #detail.open { display: block; }
     .detail-top {
@@ -164,8 +164,17 @@
     }
     .g-btn.active { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
     .total-num { font-size: 28px; font-weight: 900; margin-top: 12px; }
-    .date-pill { display: inline-block; background: #f1f5f9; border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 600; margin-top: 6px; }
-    .list { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.75; }
+    .flight-list { display: grid; gap: 8px; margin-top: 8px; }
+    .flight-card {
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 10px 12px;
+      background: #fff; text-align: left; cursor: pointer; width: 100%;
+    }
+    .flight-card.active { border-color: var(--blue); background: var(--blue-soft); }
+    .flight-title { font-size: 13.5px; font-weight: 800; color: var(--text); }
+    .flight-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .list { margin: 8px 0 0; padding-left: 0; list-style: none; font-size: 13.5px; line-height: 1.75; }
+    .inc-item { color: #0f766e; font-weight: 500; }
+    .exc-item { color: #b91c1c; font-weight: 500; }
 
     .detail-bar {
       position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
@@ -175,7 +184,7 @@
     .cb-btn { flex: 1; border: 1px solid var(--blue); background: var(--blue-soft); color: var(--blue); border-radius: 12px; font-weight: 700; cursor: pointer; }
     .book-btn { flex: 1.25; border: none; background: var(--blue); color: #fff; border-radius: 12px; font-weight: 800; font-size: 15px; cursor: pointer; }
 
-    /* Modal for contact info */
+    /* Modal */
     #modal {
       position: fixed; inset: 0; background: rgba(15,23,42,.5); z-index: 90;
       display: none; align-items: flex-end;
@@ -278,6 +287,7 @@
   <div id="modal">
     <div class="sheet">
       <strong id="modal-title" style="font-size:17px">Buyurtmani tasdiqlash</strong>
+      <div id="modal-flight-info" style="font-size:12.5px;color:var(--muted);margin-top:4px"></div>
       <input id="inp-name" type="text" placeholder="Ismingiz" />
       <input id="inp-phone" type="tel" placeholder="Telefon raqamingiz (+998...)" />
       <div class="action-row" style="margin-top:14px">
@@ -304,7 +314,12 @@
         date: "26-dekabr, 2026", nights: "6 kecha", daysLeft: "6 kundan keyin",
         cat: ["plyaj"], price: 1195, img: "images/langkavi.jpg",
         hotel: "3 yulduzli mehmonxona • Nonushta bilan",
-        includes: ["Aviaparvoz", "3 yulduzli mehmonxonada yashash", "Nonushta", "Kutib olish va kuzatib qo‘yish transferi"],
+        flights: [
+          { label: "26-dekabr, 2026", route: "TAS → LGK • 08:30 (Charter)" },
+          { label: "2-yanvar, 2027", route: "TAS → LGK • 10:15 (Charter)" }
+        ],
+        includes: ["Aviaparvoz (Toshkent – Langkavi – Toshkent)", "Mehmonxonada yashash", "Nonushta", "Guruhli transfer"],
+        excludes: ["Viza / mahalliy turistik soliq", "Tushlik va kechki ovqat", "Shaxsiy xarajatlar", "Ixtiyoriy ekskursiyalar"],
         places: ["Pantai Cenang sohillari", "Langkavi SkyBridge", "Kilim Karst GeoPark"]
       },
       {
@@ -312,15 +327,25 @@
         date: "26-dekabr, 2026", nights: "6 kecha", daysLeft: "6 kundan keyin",
         cat: ["ekskursiya", "shahar"], price: 1360, img: "images/xian.jpg",
         hotel: "4 yulduzli mehmonxonalar • Nonushta bilan",
-        includes: ["Aviaparvoz va ichki qatnov", "Mehmonxonalar", "Nonushta", "Rus/o‘zbek tilidagi gid"],
-        places: ["Terrakota armiyasi", "Musulmon kvartali", "Yozgi saroy", "Buyuk Xitoy devori", "Olimpiya parki va Osmon ibodatxonasi", "Tan sulolasi tungi shahri"]
+        flights: [
+          { label: "26-dekabr, 2026", route: "TAS → XIY / PEK → TAS • 22:10" },
+          { label: "9-yanvar, 2027", route: "TAS → XIY / PEK → TAS • 22:10" }
+        ],
+        includes: ["Aviaparvoz va ichki qatnov", "4★ mehmonxonalar", "Nonushta", "Gid va kirish chiptalari"],
+        excludes: ["Tushlik va kechki ovqat", "Shaxsiy xarajatlar", "Sug‘urta (agar qo‘shimcha paket olinsa)"],
+        places: ["Terrakota armiyasi", "Musulmon kvartali", "Yozgi saroy", "Buyuk Xitoy devori"]
       },
       {
         id: "dubai", country: "BAA", title: "Dubay, 30 dekabr",
         date: "30-dekabr, 2026", nights: "6 kecha", daysLeft: "10 kundan keyin",
         cat: ["shahar", "plyaj"], price: 935, img: "images/dubay.jpg",
         hotel: "4 yulduzli mehmonxona • Nonushta bilan",
+        flights: [
+          { label: "30-dekabr, 2026", route: "TAS → DXB • 14:40" },
+          { label: "6-yanvar, 2027", route: "TAS → DXB • 09:00" }
+        ],
         includes: ["Aviaparvoz", "Mehmonxona", "Transfer", "Shahar bo‘ylab sayohat"],
+        excludes: ["Tourism Dirham solig‘i", "Tushlik va kechki ovqat", "Burj Khalifa chiptasi", "Shaxsiy xarajatlar"],
         places: ["Burj Khalifa hududi", "Dubai Marina", "Palm Jumeirah"]
       },
       {
@@ -328,7 +353,12 @@
         date: "3-yanvar, 2027", nights: "6 kecha", daysLeft: "14 kundan keyin",
         cat: ["ekskursiya"], price: 1350, img: "images/petra.jpg",
         hotel: "4 yulduzli mehmonxona • Yarim pansion",
+        flights: [
+          { label: "3-yanvar, 2027", route: "TAS → AMM • 11:20" },
+          { label: "17-yanvar, 2027", route: "TAS → AMM • 11:20" }
+        ],
         includes: ["Aviaparvoz", "Mehmonxona", "Transfer", "Gid xizmati"],
+        excludes: ["Viza to‘lovi (agar talab etilsa)", "Tushlik va ichimliklar", "Choychaqa (tips)"],
         places: ["Petra qadimiy shahri", "Vadi Rum sahrosi", "O‘lik dengiz"]
       },
       {
@@ -336,7 +366,12 @@
         date: "30-dekabr, 2026", nights: "6 kecha", daysLeft: "10 kundan keyin",
         cat: ["ekskursiya"], price: 1360, img: "images/zhangjiajie.jpg",
         hotel: "4 yulduzli mehmonxonalar • Nonushta bilan",
+        flights: [
+          { label: "30-dekabr, 2026", route: "TAS → CTU • 23:05" },
+          { label: "13-yanvar, 2027", route: "TAS → CTU • 23:05" }
+        ],
         includes: ["Aviaparvoz", "Mehmonxonalar", "Ichki transfer", "Gid xizmati"],
+        excludes: ["Tushlik va kechki ovqat", "Kanat yo‘li / lift qo‘shimcha chiptalari", "Shaxsiy xarajatlar"],
         places: ["Avatar tog‘lari", "Panda markazi", "Shisha ko‘prik"]
       }
     ];
@@ -355,7 +390,7 @@
 
     let state = {
       cat: "all", country: "Barcha davlatlar", sort: "date", query: "",
-      activeTour: TOURS[0], guests: 2, actionType: "booking", cyrl: false,
+      activeTour: TOURS[0], guests: 2, flightIdx: 0, actionType: "booking", cyrl: false,
       favs: JSON.parse(localStorage.getItem("365_favs") || "[]"),
       orders: JSON.parse(localStorage.getItem("365_orders") || "[]"),
     };
@@ -456,6 +491,7 @@
     function openDetail(tour) {
       state.activeTour = tour;
       state.guests = 2;
+      state.flightIdx = 0;
       renderDetail();
       document.getElementById("detail").classList.add("open");
     }
@@ -463,11 +499,14 @@
     function renderDetail() {
       const t = state.activeTour;
       const total = calcTotal(t, state.guests);
+      const flights = t.flights || [{ label: t.date, route: "Toshkentdan jo‘nash" }];
+      const activeFlight = flights[state.flightIdx] || flights[0];
+
       document.getElementById("detail-content").innerHTML = `
         <img class="detail-img" src="${t.img}" onerror="this.src='${makeFallback(t.title, t.country)}'" alt="${t.title}">
         <div class="panel">
           <h2 style="margin:0 0 4px;font-size:21px">${t.title}</h2>
-          <div style="color:var(--muted);font-size:13px">${t.date} • ${t.nights} • Toshkentdan jo‘nash</div>
+          <div style="color:var(--muted);font-size:13px">${activeFlight.label} • ${t.nights} • Toshkentdan jo‘nash</div>
           <div class="action-row">
             <button class="ghost-btn" id="share-btn" type="button">↗ Ulashish</button>
             <button class="ghost-btn" id="detail-fav-btn" type="button">${state.favs.includes(t.id) ? "❤️ Saqlangan" : "🤍 Sevimlilar"}</button>
@@ -479,24 +518,42 @@
           <div class="total-num">$${total.toLocaleString()}</div>
           <div style="color:var(--muted);font-size:12.5px;margin-top:2px">Jami ${state.guests} kishi uchun • Baza: $${t.price} / kishi</div>
         </div>
+
+        <div class="panel">
+          <strong>Uchish sanalari</strong>
+          <div class="flight-list">
+            ${flights.map((f, idx) => `
+              <button class="flight-card ${idx === state.flightIdx ? "active" : ""}" data-f="${idx}" type="button">
+                <div class="flight-title">✈️ ${f.label}</div>
+                <div class="flight-sub">${f.route}</div>
+              </button>
+            `).join("")}
+          </div>
+        </div>
+
         <div class="panel">
           <strong>Mehmonxona</strong>
           <div style="margin-top:6px;font-size:14px">${t.hotel}</div>
         </div>
+
         <div class="panel">
-          <strong>Jo‘nash sanasi</strong><br>
-          <span class="date-pill">${t.date}</span>
+          <strong>Narxga kiritilgan</strong>
+          <ul class="list">${(t.includes || []).map(x => `<li class="inc-item">✓ ${x}</li>`).join("")}</ul>
         </div>
+
         <div class="panel">
-          <strong>Narxga kiradi</strong>
-          <ul class="list">${t.includes.map(x => `<li>✓ ${x}</li>`).join("")}</ul>
+          <strong>Narxga kiritilmagan</strong>
+          <ul class="list">${(t.excludes || []).map(x => `<li class="exc-item">✕ ${x}</li>`).join("")}</ul>
         </div>
+
         <div class="panel">
           <strong>Ko‘riladigan joylar</strong>
-          <ul class="list">${t.places.map(x => `<li>• ${x}</li>`).join("")}</ul>
+          <ul class="list">${(t.places || []).map(x => `<li>• ${x}</li>`).join("")}</ul>
         </div>
       `;
+
       document.querySelectorAll(".g-btn").forEach(b => b.onclick = () => { state.guests = Number(b.dataset.g); renderDetail(); });
+      document.querySelectorAll(".flight-card").forEach(b => b.onclick = () => { state.flightIdx = Number(b.dataset.f); renderDetail(); });
       document.getElementById("share-btn").onclick = () => navigator.clipboard?.writeText(location.href).catch(() => {});
       document.getElementById("detail-fav-btn").onclick = () => {
         state.favs = state.favs.includes(t.id) ? state.favs.filter(x => x !== t.id) : [...state.favs, t.id];
@@ -508,7 +565,11 @@
 
     function openModal(type) {
       state.actionType = type;
+      const t = state.activeTour;
+      const flights = t.flights || [{ label: t.date, route: "" }];
+      const f = flights[state.flightIdx] || flights[0];
       document.getElementById("modal-title").textContent = type === "callback" ? "Qayta qo‘ng‘iroq so‘rash" : "Bronni tasdiqlash";
+      document.getElementById("modal-flight-info").textContent = `${t.title} • Uchish: ${f.label}`;
       document.getElementById("modal").classList.add("open");
     }
 
@@ -519,7 +580,7 @@
         : `<div class="empty">Sevimli turlar hali yo‘q.</div>`;
 
       document.getElementById("tab-orders").innerHTML = state.orders.length
-        ? state.orders.map(o => `<div class="panel"><strong>${o.tour}</strong><div style="font-size:13px;color:var(--muted);margin-top:4px">${o.name} • ${o.phone} • ${o.guests} kishi • ${o.price}</div></div>`).join("")
+        ? state.orders.map(o => `<div class="panel"><strong>${o.tour}</strong><div style="font-size:13px;color:var(--muted);margin-top:4px">${o.name} • ${o.phone} • ${o.date} • ${o.guests} kishi • ${o.price}</div></div>`).join("")
         : `<div class="empty">Bronlar hali yo‘q.</div>`;
     }
 
@@ -540,8 +601,18 @@
       const phone = document.getElementById("inp-phone").value.trim();
       if (!name || !phone) return alert("Ism va telefon raqamni kiriting.");
       const t = state.activeTour;
+      const flights = t.flights || [{ label: t.date, route: "" }];
+      const f = flights[state.flightIdx] || flights[0];
       const total = calcTotal(t, state.guests);
-      const record = { tour: t.title, date: t.date, guests: state.guests, price: `$${total}`, name, phone, action: state.actionType };
+      const record = {
+        action: state.actionType,
+        tour: t.title,
+        date: `${f.label} (${f.route})`,
+        guests: state.guests,
+        price: `$${total}`,
+        name,
+        phone,
+      };
       state.orders = [record, ...state.orders];
       localStorage.setItem("365_orders", JSON.stringify(state.orders));
       document.getElementById("modal").classList.remove("open");
