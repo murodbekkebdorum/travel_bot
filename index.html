@@ -7,204 +7,188 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     :root {
-      --bg: var(--tg-theme-bg-color, #eef4f8);
-      --card: var(--tg-theme-secondary-bg-color, #ffffff);
-      --text: var(--tg-theme-text-color, #0f172a);
-      --muted: var(--tg-theme-hint-color, #64748b);
-      --accent: var(--tg-theme-button-color, #0284c7);
-      --accent-text: var(--tg-theme-button-text-color, #ffffff);
-      --border: rgba(15, 23, 42, 0.12);
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --blue: #1d6fe8;
+      --orange: #f97316;
+      --border: #e2e8f0;
     }
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0; padding: 14px;
-      font-family: system-ui, -apple-system, sans-serif;
-      background: var(--bg); color: var(--text);
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 76px;
     }
-    .app { max-width: 480px; margin: 0 auto; }
+
+    /* Splash */
+    #splash {
+      position: fixed; inset: 0; background: #fff; z-index: 100;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      transition: opacity .35s ease;
+    }
+    #splash.hide { opacity: 0; pointer-events: none; }
+    .logo-mark { font-size: 44px; font-weight: 900; letter-spacing: -1px; color: var(--orange); }
+    .logo-mark span { color: var(--blue); }
+    .logo-sub { font-size: 13px; color: var(--muted); margin-top: 6px; }
+
+    /* Top header */
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(255,255,255,.95); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand-row { display: flex; align-items: center; gap: 10px; }
+    .brand-mini { font-weight: 900; font-size: 20px; color: var(--orange); line-height: 1; }
+    .brand-mini span { color: var(--blue); }
+    .greet { font-size: 16px; font-weight: 800; }
+    .sub-greet { font-size: 12px; color: var(--muted); }
+    .lang-btn {
+      border: 1px solid var(--border); background: #fff; border-radius: 999px;
+      padding: 6px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .search-box {
+      margin-top: 10px; display: flex; align-items: center; gap: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 14px;
+      padding: 9px 12px;
+    }
+    .search-box input {
+      border: none; background: transparent; width: 100%; font-size: 14px; outline: none; color: var(--text);
+    }
+
+    .container { max-width: 540px; margin: 0 auto; padding: 12px 14px; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      flex: 0 0 auto; border: 1px solid var(--border); background: #fff; color: var(--text);
+      border-radius: 12px; padding: 8px 13px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .chip-sm { border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 600; }
+
+    /* Hero */
     .hero {
-      border-radius: 22px; padding: 20px; color: #fff;
-      background: linear-gradient(135deg, #0369a1, #0ea5e9);
-      margin-bottom: 14px;
+      position: relative; border-radius: 20px; overflow: hidden; height: 220px;
+      margin: 10px 0; background: #0f172a;
     }
-    .hero h1 { margin: 8px 0 4px; font-size: 26px; }
-    .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
-    .section {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 20px; padding: 16px; margin-bottom: 12px;
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(15,23,42,.88), rgba(15,23,42,.15));
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: #fff;
     }
-    .section-title {
-      font-size: 12px; font-weight: 700; text-transform: uppercase;
-      color: var(--muted); margin-bottom: 12px;
+    .badge {
+      display: inline-block; background: var(--orange); color: #fff;
+      font-size: 11px; font-weight: 800; padding: 4px 9px; border-radius: 999px; width: fit-content;
     }
-    .tours { display: grid; gap: 10px; }
-    .tour-card {
-      width: 100%; text-align: left; display: flex; align-items: center;
-      gap: 12px; padding: 10px; border-radius: 16px;
-      border: 1.5px solid var(--border); background: transparent;
-      color: var(--text); cursor: pointer;
+    .badge-dark { background: rgba(15,23,42,.72); margin-right: 6px; }
+    .hero-title { font-size: 20px; font-weight: 800; margin: 6px 0 3px; }
+    .hero-meta { font-size: 13px; opacity: .95; }
+    .hero-next {
+      position: absolute; right: 12px; bottom: 16px; width: 36px; height: 36px;
+      border-radius: 999px; border: none; background: rgba(255,255,255,.92);
+      font-size: 18px; font-weight: 800; cursor: pointer;
     }
-    .tour-card.active { border-color: var(--accent); background: rgba(2, 132, 199, 0.1); }
-    .tour-media {
-      width: 68px; height: 68px; border-radius: 12px;
-      object-fit: cover; background: #cbd5e1; flex-shrink: 0;
+    .dots { display: flex; justify-content: center; gap: 6px; margin-bottom: 10px; }
+    .dot { width: 7px; height: 7px; border-radius: 999px; background: #cbd5e1; }
+    .dot.active { width: 18px; background: var(--blue); }
+
+    .sort-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 6px 0 10px; font-size: 12px; color: var(--muted); }
+    .sort-btns { display: flex; gap: 6px; }
+
+    /* Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column; cursor: pointer;
     }
-    .tour-info { flex: 1; min-width: 0; }
-    .tour-name { font-size: 15px; font-weight: 700; }
-    .tour-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
-    .tour-price { font-size: 16px; font-weight: 800; color: var(--accent); }
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 10px; }
-    .field { margin-top: 10px; }
-    label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    input {
-      width: 100%; padding: 11px 12px; border-radius: 13px;
-      border: 1.5px solid var(--border); background: var(--bg);
-      color: var(--text); font-size: 14px;
+    .card-img-wrap { position: relative; height: 126px; background: #dbeafe; }
+    .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fav-btn {
+      position: absolute; top: 8px; right: 8px; width: 30px; height: 30px;
+      border-radius: 999px; border: none; background: rgba(255,255,255,.92);
+      font-size: 15px; cursor: pointer;
     }
-    .summary {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 14px 16px; border-radius: 18px;
-      background: var(--card); border: 1px solid var(--border); margin-bottom: 12px;
+    .card-badge {
+      position: absolute; left: 8px; bottom: 8px; background: var(--orange);
+      color: #fff; font-size: 10.5px; font-weight: 800; padding: 3px 8px; border-radius: 999px;
     }
-    .summary-total { font-size: 20px; font-weight: 800; }
-    .submit-btn {
-      width: 100%; padding: 15px; border: none; border-radius: 16px;
-      background: var(--accent); color: var(--accent-text);
-      font-size: 16px; font-weight: 700; cursor: pointer;
+    .card-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .card-country { font-size: 11px; font-weight: 700; color: var(--blue); }
+    .card-title { font-size: 14px; font-weight: 800; line-height: 1.25; }
+    .card-sub { font-size: 11.5px; color: var(--muted); }
+    .card-price-row { display: flex; align-items: baseline; justify-content: space-between; margin-top: 4px; }
+    .card-price { font-size: 16px; font-weight: 900; }
+    .per-person { font-size: 11px; color: var(--muted); }
+
+    /* Detail modal */
+    #detail {
+      position: fixed; inset: 0; background: var(--bg); z-index: 60;
+      overflow-y: auto; display: none; padding-bottom: 92px;
     }
+    #detail.open { display: block; }
+    .detail-top {
+      position: sticky; top: 0; background: #fff; border-bottom: 1px solid var(--border);
+      padding: 12px 14px; display: flex; align-items: center; gap: 10px; z-index: 5;
+    }
+    .back-btn { border: none; background: var(--bg); border-radius: 10px; padding: 7px 11px; font-weight: 700; cursor: pointer; }
+    .detail-hero { width: 100%; height: 230px; object-fit: cover; display: block; }
+    .box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin: 12px 14px; }
+    .guest-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .guest-btn {
+      padding: 10px; border-radius: 12px; border: 1.5px solid var(--border);
+      background: #fff; font-weight: 700; cursor: pointer;
+    }
+    .guest-btn.active { border-color: var(--blue); background: #eff6ff; color: var(--blue); }
+    .total-big { font-size: 26px; font-weight: 900; }
+    .checklist { margin: 8px 0 0; padding-left: 18px; font-size: 13.5px; line-height: 1.7; }
+    .detail-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
+      border-top: 1px solid var(--border); padding: 10px 14px;
+      display: flex; gap: 8px; z-index: 70;
+    }
+    .btn-call { width: 46px; border-radius: 12px; border: 1px solid var(--border); background: #fff; font-size: 18px; cursor: pointer; }
+    .btn-cb { flex: 1; border-radius: 12px; border: 1px solid var(--blue); background: #eff6ff; color: var(--blue); font-weight: 700; cursor: pointer; }
+    .btn-book { flex: 1.2; border-radius: 12px; border: none; background: var(--blue); color: #fff; font-weight: 800; font-size: 15px; cursor: pointer; }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 0; z-index: 40;
+    }
+    .nav-btn {
+      border: none; background: transparent; display: flex; flex-direction: column;
+      align-items: center; gap: 2px; font-size: 11px; color: var(--muted); font-weight: 600; cursor: pointer;
+    }
+    .nav-btn.active { color: var(--blue); font-weight: 800; }
+    .empty { text-align: center; color: var(--muted); padding: 40px 16px; }
   </style>
 </head>
 <body>
-  <div class="app">
-    <div class="hero">
-      <h1>365 Travel</h1>
-      <p>Yo‘nalishni tanlang va bir zumda bron qiling.</p>
-    </div>
-
-    <div class="section">
-      <div class="section-title">Yo‘nalishlar</div>
-      <div class="tours" id="tours"></div>
-    </div>
-
-    <div class="section">
-      <div class="grid-2">
-        <div>
-          <label for="date">Jo‘nash sanasi</label>
-          <input id="date" type="date" />
-        </div>
-        <div>
-          <label for="guests">Mehmonlar</label>
-          <input id="guests" type="number" min="1" max="20" value="2" />
-        </div>
-      </div>
-      <div class="field">
-        <label for="name">Ismingiz</label>
-        <input id="name" type="text" placeholder="Masalan: Azizbek" />
-      </div>
-      <div class="field">
-        <label for="phone">Telefon raqamingiz</label>
-        <input id="phone" type="tel" placeholder="+998 90 123 45 67" />
-      </div>
-    </div>
-
-    <div class="summary">
-      <div>
-        <div class="tour-meta">Jami taxminiy summa</div>
-        <div class="summary-total" id="total">$0</div>
-      </div>
-      <div class="tour-meta" id="selected-short"></div>
-    </div>
-
-    <button class="submit-btn" id="submit-btn" type="button">Bron qilish</button>
+  <div id="splash">
+    <div class="logo-mark">365 <span>travel</span></div>
+    <div class="logo-sub">Charter va ekskursiya turlari</div>
   </div>
 
-  <script>
-    const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) { tg.ready(); tg.expand(); }
-
-    const params = new URLSearchParams(window.location.search);
-    let TOURS = [
-      { id: "sam", name: "Samarqand", days: "2 kun • Registon", price: 120, media: "images/samarqand.jpg", type: "image" }
-    ];
-
-    const rawData = params.get("data");
-    if (rawData) {
-      try {
-        const parsed = JSON.parse(rawData);
-        if (Array.isArray(parsed) && parsed.length) TOURS = parsed;
-      } catch (e) {}
-    }
-
-    let selectedTour = TOURS[0];
-    const dateInput = document.getElementById("date");
-    const guestsInput = document.getElementById("guests");
-    const nameInput = document.getElementById("name");
-    const phoneInput = document.getElementById("phone");
-
-    dateInput.min = new Date().toISOString().split("T")[0];
-    dateInput.value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
-
-    function getGuests() {
-      const n = parseInt(guestsInput.value || "1", 10);
-      return Number.isNaN(n) ? 1 : Math.max(1, Math.min(20, n));
-    }
-
-    function updateSummary() {
-      const g = getGuests();
-      document.getElementById("total").textContent = `$${selectedTour.price * g}`;
-      document.getElementById("selected-short").textContent = selectedTour.name;
-    }
-
-    function renderTours() {
-      const container = document.getElementById("tours");
-      container.innerHTML = "";
-      TOURS.forEach((tour) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = `tour-card ${tour.id === selectedTour.id ? "active" : ""}`;
-
-        let mediaHtml = "";
-        if (tour.type === "video" && tour.media) {
-          mediaHtml = `<video class="tour-media" src="${tour.media}" autoplay loop muted playsinline></video>`;
-        } else if (tour.media) {
-          mediaHtml = `<img class="tour-media" src="${tour.media}" alt="${tour.name}" onerror="this.style.visibility='hidden'" />`;
-        }
-
-        btn.innerHTML = `
-          ${mediaHtml}
-          <div class="tour-info">
-            <div class="tour-name">${tour.name}</div>
-            <div class="tour-meta">${tour.days}</div>
-          </div>
-          <div class="tour-price">$${tour.price}</div>
-        `;
-        btn.addEventListener("click", () => {
-          selectedTour = tour;
-          renderTours();
-          updateSummary();
-        });
-        container.appendChild(btn);
-      });
-    }
-
-    guestsInput.addEventListener("input", updateSummary);
-    renderTours();
-    updateSummary();
-
-    document.getElementById("submit-btn").addEventListener("click", () => {
-      if (!dateInput.value) return alert("Sanani tanlang.");
-      if (!nameInput.value.trim() || !phoneInput.value.trim()) return alert("Ism va telefonni kiriting.");
-      const g = getGuests();
-      const payload = JSON.stringify({
-        tour: selectedTour.name,
-        date: dateInput.value,
-        guests: g,
-        price: `$${selectedTour.price * g}`,
-        name: nameInput.value.trim(),
-        phone: phoneInput.value.trim(),
-      });
-      if (tg) tg.sendData(payload); else alert(payload);
-    });
-  </script>
-</body>
-</html>
+  <div class="topbar">
+    <div class="topbar-row">
+      <div class="brand-row">
+        <div class="brand-mini">365<br><span>travel</span></div>
+        <div>
+          <div class="greet" id="greet">Salom, Murodbek</div>
+          <div class="sub-greet" id="sub-greet">Qayerga uchamiz? Yaqin jo‘nashlarni tanlang.</div>
+        </div>
+      </div>
+      <button class="lang-btn" id="lang-btn" type="button">Қирилл</button>
+    </div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input id="search" type="search" placeholder="Tur yoki shahar qidirish..." />
+    </div>
+  </div>
