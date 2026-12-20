@@ -38,12 +38,16 @@
       background: var(--card); border: 1px solid var(--border); border-radius: 16px;
       overflow: hidden; cursor: pointer; display: flex; flex-direction: column;
     }
-    .thumb { height: 120px; background: linear-gradient(135deg, #1d6fe8, #0ea5e9); display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 18px; }
+    .thumb {
+      height: 120px; background: linear-gradient(135deg, #1d6fe8, #0ea5e9);
+      display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; font-size: 18px;
+    }
     .thumb img, .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 10px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
     .card-title { font-size: 15px; font-weight: 800; }
     .card-sub { font-size: 12px; color: var(--muted); }
     .price { font-size: 17px; font-weight: 900; margin-top: auto; color: var(--blue); }
+    .empty { text-align: center; color: var(--muted); padding: 44px 16px; grid-column: 1 / -1; }
 
     #detail {
       position: fixed; inset: 0; background: var(--bg); z-index: 60;
@@ -102,36 +106,28 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     if (tg) { tg.ready(); tg.expand(); }
 
-    // FAQAT SHU YERGA O'Z TURINGNI YOZ:
-    const TOURS = [
-      {
-        id: "istanbul",
-        name: "Istanbul",
-        days: "7 kun",
-        price: 830,
-        media: "", // rasm bo'lsa: "images/istanbul.jpg", video bo'lsa: "images/istanbul.mp4"
-        type: "image",
-        flights: ["2-yanvar"],
-        includes: [
-          "7 kecha kemada yashash",
-          "Kuniga 3 mahal ovqatlanish",
-          "Shou dasturlari",
-          "Fitnes zali va basseyn"
-        ],
-        excludes: [
-          "Aviaparvoz Toshkent-Istanbul-Toshkent",
-          "Transfer xizmati"
-        ]
-      }
-    ];
-
+    let TOURS = [];
     let active = null;
     let cyrl = false;
 
+    function readToursFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = params.get("data");
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) TOURS = parsed;
+      } catch (e) {}
+    }
+
     function render() {
       const el = document.getElementById("grid");
+      if (!TOURS.length) {
+        el.innerHTML = `<div class="empty">Hozircha turlar yo‘q. Admin /admin dan tur qo‘shsin.</div>`;
+        return;
+      }
       el.innerHTML = TOURS.map(t => {
-        const media = t.type === "video" && t.media
+        const media = (t.type === "video" && t.media)
           ? `<video src="${t.media}" muted autoplay loop playsinline></video>`
           : (t.media ? `<img src="${t.media}" alt="${t.name}">` : t.name);
         return `
@@ -139,7 +135,7 @@
             <div class="thumb">${media}</div>
             <div class="card-body">
               <div class="card-title">${t.name}</div>
-              <div class="card-sub">${t.days}</div>
+              <div class="card-sub">${t.days || ""}</div>
               <div class="price">$${t.price}</div>
             </div>
           </div>
@@ -151,15 +147,18 @@
       active = TOURS.find(x => x.id === id);
       if (!active) return;
       document.getElementById("d-title").textContent = active.name;
+      const flights = (active.flights || []).map(x => `<li>✈️ ${x}</li>`).join("") || "<li>—</li>";
+      const inc = (active.includes || []).map(x => `<li class="inc">✓ ${x}</li>`).join("") || "<li>—</li>";
+      const exc = (active.excludes || []).map(x => `<li class="exc">✕ ${x}</li>`).join("") || "<li>—</li>";
       document.getElementById("d-body").innerHTML = `
         <div class="panel">
           <h2 style="margin:0 0 6px">${active.name}</h2>
           <div style="font-size:22px;font-weight:900;color:var(--blue)">$${active.price}</div>
-          <div style="color:var(--muted);font-size:13px">${active.days}</div>
+          <div style="color:var(--muted);font-size:13px">${active.days || ""}</div>
         </div>
-        <div class="panel"><strong>Uchish sanalari</strong><ul class="list">${active.flights.map(x => `<li>✈️ ${x}</li>`).join("")}</ul></div>
-        <div class="panel"><strong>Narxga kiritilgan</strong><ul class="list">${active.includes.map(x => `<li class="inc">✓ ${x}</li>`).join("")}</ul></div>
-        <div class="panel"><strong>Narxga kiritilmagan</strong><ul class="list">${active.excludes.map(x => `<li class="exc">✕ ${x}</li>`).join("")}</ul></div>
+        <div class="panel"><strong>Uchish sanalari</strong><ul class="list">${flights}</ul></div>
+        <div class="panel"><strong>Narxga kiritilgan</strong><ul class="list">${inc}</ul></div>
+        <div class="panel"><strong>Narxga kiritilmagan</strong><ul class="list">${exc}</ul></div>
       `;
       document.getElementById("detail").classList.add("open");
     }
@@ -174,7 +173,7 @@
       const payload = JSON.stringify({
         tour: active.name,
         price: `$${active.price}`,
-        date: active.flights[0] || active.days,
+        date: (active.flights && active.flights[0]) || active.days || "",
         name,
         phone
       });
@@ -189,6 +188,7 @@
       document.getElementById("greet").textContent = cyrl ? "Салом, Муродбек" : "Salom, Murodbek";
     };
 
+    readToursFromUrl();
     render();
   </script>
 </body>
