@@ -15,186 +15,104 @@
       --accent-text: var(--tg-theme-button-text-color, #ffffff);
       --border: rgba(15, 23, 42, 0.12);
     }
-
     * { box-sizing: border-box; }
-
     body {
-      margin: 0;
-      padding: 14px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      margin: 0; padding: 14px;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg); color: var(--text);
     }
-
     .app { max-width: 480px; margin: 0 auto; }
-
     .hero {
-      border-radius: 22px;
-      padding: 20px;
-      color: #ffffff;
-      background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
-      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.24);
+      border-radius: 22px; padding: 20px; color: #fff;
+      background: linear-gradient(135deg, #0369a1, #0ea5e9);
       margin-bottom: 14px;
     }
-
-    .badge {
-      display: inline-flex;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.2);
-    }
-
-    .hero h1 { margin: 12px 0 6px; font-size: 26px; }
-    .hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.92); }
-
+    .hero h1 { margin: 8px 0 4px; font-size: 26px; }
+    .hero p { margin: 0; font-size: 14px; opacity: 0.92; }
     .section {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 12px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 20px; padding: 16px; margin-bottom: 12px;
     }
-
     .section-title {
-      font-size: 12.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 12px;
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 12px;
     }
-
     .tours { display: grid; gap: 10px; }
-
     .tour-card {
-      width: 100%;
-      text-align: left;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 16px;
-      border: 1.5px solid var(--border);
-      background: transparent;
-      color: var(--text);
-      cursor: pointer;
+      width: 100%; text-align: left; display: flex; align-items: center;
+      gap: 12px; padding: 10px; border-radius: 16px;
+      border: 1.5px solid var(--border); background: transparent;
+      color: var(--text); cursor: pointer;
     }
-
-    .tour-card.active {
-      border-color: var(--accent);
-      background: rgba(2, 132, 199, 0.1);
+    .tour-card.active { border-color: var(--accent); background: rgba(2, 132, 199, 0.1); }
+    .tour-media {
+      width: 68px; height: 68px; border-radius: 12px;
+      object-fit: cover; background: #cbd5e1; flex-shrink: 0;
     }
-
-    .tour-img {
-      width: 58px;
-      height: 58px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: #cbd5e1;
-      flex-shrink: 0;
-    }
-
     .tour-info { flex: 1; min-width: 0; }
-    .tour-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
-    .tour-meta { font-size: 12.5px; color: var(--muted); }
-    .tour-price { font-size: 16px; font-weight: 800; color: var(--accent); white-space: nowrap; }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1.25fr 0.75fr;
-      gap: 10px;
-    }
-
+    .tour-name { font-size: 15px; font-weight: 700; }
+    .tour-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .tour-price { font-size: 16px; font-weight: 800; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 10px; }
     .field { margin-top: 10px; }
-    .field:first-child { margin-top: 0; }
-
-    label {
-      display: block;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
+    label { display: block; font-size: 12.5px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
     input {
-      width: 100%;
-      padding: 11px 12px;
-      border-radius: 13px;
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
+      width: 100%; padding: 11px 12px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: var(--bg);
+      color: var(--text); font-size: 14px;
     }
-
     .summary {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      margin-bottom: 12px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; border-radius: 18px;
+      background: var(--card); border: 1px solid var(--border); margin-bottom: 12px;
     }
-
     .summary-total { font-size: 20px; font-weight: 800; }
-
     .submit-btn {
-      width: 100%;
-      padding: 15px 18px;
-      border: none;
-      border-radius: 16px;
-      background: var(--accent);
-      color: var(--accent-text);
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; padding: 15px; border: none; border-radius: 16px;
+      background: var(--accent); color: var(--accent-text);
+      font-size: 16px; font-weight: 700; cursor: pointer;
     }
   </style>
 </head>
 <body>
   <div class="app">
     <div class="hero">
-      <div class="badge" id="badge">365 KUN • SAYOHAT</div>
       <h1>365 Travel</h1>
-      <p id="subtitle">Eng yaxshi yo‘nalishni tanlang va bir zumda bron qiling.</p>
+      <p>Yo‘nalishni tanlang va bir zumda bron qiling.</p>
     </div>
 
     <div class="section">
-      <div class="section-title" id="tours-title">Yo‘nalishlar</div>
+      <div class="section-title">Yo‘nalishlar</div>
       <div class="tours" id="tours"></div>
     </div>
 
     <div class="section">
       <div class="grid-2">
         <div>
-          <label for="date" id="lbl-date">Jo‘nash sanasi</label>
+          <label for="date">Jo‘nash sanasi</label>
           <input id="date" type="date" />
         </div>
         <div>
-          <label for="guests" id="lbl-guests">Mehmonlar</label>
+          <label for="guests">Mehmonlar</label>
           <input id="guests" type="number" min="1" max="20" value="2" />
         </div>
       </div>
-
       <div class="field">
-        <label for="name" id="lbl-name">Ismingiz</label>
+        <label for="name">Ismingiz</label>
         <input id="name" type="text" placeholder="Masalan: Azizbek" />
       </div>
-
       <div class="field">
-        <label for="phone" id="lbl-phone">Telefon raqamingiz</label>
+        <label for="phone">Telefon raqamingiz</label>
         <input id="phone" type="tel" placeholder="+998 90 123 45 67" />
       </div>
     </div>
 
     <div class="summary">
       <div>
-        <div class="tour-meta" id="lbl-total">Jami taxminiy summa</div>
-        <div class="summary-total" id="total">$240</div>
+        <div class="tour-meta">Jami taxminiy summa</div>
+        <div class="summary-total" id="total">$0</div>
       </div>
-      <div class="tour-meta" id="selected-short">Samarqand</div>
+      <div class="tour-meta" id="selected-short"></div>
     </div>
 
     <button class="submit-btn" id="submit-btn" type="button">Bron qilish</button>
@@ -202,98 +120,29 @@
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    // ====================================================
-    // TURLAR, NARXLAR VA RASMLARNI SHU YERDAN O'ZGARTIRASAN
-    // ====================================================
-    const TOURS = [
-      {
-        id: "sam",
-        nameLat: "Samarqand",
-        nameCyrl: "Самарқанд",
-        daysLat: "2 kun • Registon & Shohi Zinda",
-        daysCyrl: "2 кун • Регистон ва Шоҳи Зинда",
-        price: 120,
-        img: "images/samarqand.jpg",
-      },
-      {
-        id: "bux",
-        nameLat: "Buxoro",
-        nameCyrl: "Бухоро",
-        daysLat: "3 kun • Ark & Poi Kalyan",
-        daysCyrl: "3 кун • Арк ва Пойи Калон",
-        price: 180,
-        img: "images/buxoro.jpg",
-      },
-      {
-        id: "khi",
-        nameLat: "Xiva",
-        nameCyrl: "Хива",
-        daysLat: "3 kun • Ichan Qal’a",
-        daysCyrl: "3 кун • Ичан Қалъа",
-        price: 210,
-        img: "images/xiva.jpg",
-      },
-    ];
+    if (tg) { tg.ready(); tg.expand(); }
 
     const params = new URLSearchParams(window.location.search);
-    const lang = params.get("lang") === "cyrl" ? "cyrl" : "lat";
+    let TOURS = [
+      { id: "sam", name: "Samarqand", days: "2 kun • Registon", price: 120, media: "images/samarqand.jpg", type: "image" }
+    ];
 
-    const i18n = {
-      lat: {
-        badge: "365 KUN • SAYOHAT",
-        subtitle: "Eng yaxshi yo‘nalishni tanlang va bir zumda bron qiling.",
-        toursTitle: "Yo‘nalishlar",
-        date: "Jo‘nash sanasi",
-        guests: "Mehmonlar",
-        name: "Ismingiz",
-        phone: "Telefon raqamingiz",
-        total: "Jami taxminiy summa",
-        btn: "Bron qilish",
-        needDate: "Iltimos, jo‘nash sanasini tanlang.",
-        needContact: "Iltimos, ismingiz va telefon raqamingizni kiriting.",
-      },
-      cyrl: {
-        badge: "365 КУН • САЁҲАТ",
-        subtitle: "Энг яхши йўналишни танланг ва бир зумда брон қилинг.",
-        toursTitle: "Йўналишлар",
-        date: "Жўнаш санаси",
-        guests: "Меҳмонлар",
-        name: "Исмингиз",
-        phone: "Телефон рақамингиз",
-        total: "Жами тахминий сумма",
-        btn: "Брон қилиш",
-        needDate: "Илтимос, жўнаш санасини танланг.",
-        needContact: "Илтимос, исмингиз ва телефон рақамингизни киритинг.",
-      },
-    };
+    const rawData = params.get("data");
+    if (rawData) {
+      try {
+        const parsed = JSON.parse(rawData);
+        if (Array.isArray(parsed) && parsed.length) TOURS = parsed;
+      } catch (e) {}
+    }
 
-    const t = i18n[lang];
     let selectedTour = TOURS[0];
-
-    document.getElementById("badge").textContent = t.badge;
-    document.getElementById("subtitle").textContent = t.subtitle;
-    document.getElementById("tours-title").textContent = t.toursTitle;
-    document.getElementById("lbl-date").textContent = t.date;
-    document.getElementById("lbl-guests").textContent = t.guests;
-    document.getElementById("lbl-name").textContent = t.name;
-    document.getElementById("lbl-phone").textContent = t.phone;
-    document.getElementById("lbl-total").textContent = t.total;
-    document.getElementById("submit-btn").textContent = t.btn;
-
     const dateInput = document.getElementById("date");
     const guestsInput = document.getElementById("guests");
     const nameInput = document.getElementById("name");
     const phoneInput = document.getElementById("phone");
 
-    const today = new Date().toISOString().split("T")[0];
-    const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
-    dateInput.min = today;
-    dateInput.value = tomorrow;
+    dateInput.min = new Date().toISOString().split("T")[0];
+    dateInput.value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
 
     function getGuests() {
       const n = parseInt(guestsInput.value || "1", 10);
@@ -301,10 +150,9 @@
     }
 
     function updateSummary() {
-      const guests = getGuests();
-      document.getElementById("total").textContent = `$${selectedTour.price * guests}`;
-      document.getElementById("selected-short").textContent =
-        lang === "cyrl" ? selectedTour.nameCyrl : selectedTour.nameLat;
+      const g = getGuests();
+      document.getElementById("total").textContent = `$${selectedTour.price * g}`;
+      document.getElementById("selected-short").textContent = selectedTour.name;
     }
 
     function renderTours() {
@@ -314,11 +162,19 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `tour-card ${tour.id === selectedTour.id ? "active" : ""}`;
+
+        let mediaHtml = "";
+        if (tour.type === "video" && tour.media) {
+          mediaHtml = `<video class="tour-media" src="${tour.media}" autoplay loop muted playsinline></video>`;
+        } else if (tour.media) {
+          mediaHtml = `<img class="tour-media" src="${tour.media}" alt="${tour.name}" onerror="this.style.visibility='hidden'" />`;
+        }
+
         btn.innerHTML = `
-          <img class="tour-img" src="${tour.img}" alt="${tour.nameLat}" onerror="this.style.visibility='hidden'" />
+          ${mediaHtml}
           <div class="tour-info">
-            <div class="tour-name">${lang === "cyrl" ? tour.nameCyrl : tour.nameLat}</div>
-            <div class="tour-meta">${lang === "cyrl" ? tour.daysCyrl : tour.daysLat}</div>
+            <div class="tour-name">${tour.name}</div>
+            <div class="tour-meta">${tour.days}</div>
           </div>
           <div class="tour-price">$${tour.price}</div>
         `;
@@ -336,32 +192,18 @@
     updateSummary();
 
     document.getElementById("submit-btn").addEventListener("click", () => {
-      if (!dateInput.value) {
-        alert(t.needDate);
-        return;
-      }
-      const customerName = nameInput.value.trim();
-      const customerPhone = phoneInput.value.trim();
-      if (!customerName || !customerPhone) {
-        alert(t.needContact);
-        return;
-      }
-
-      const guests = getGuests();
+      if (!dateInput.value) return alert("Sanani tanlang.");
+      if (!nameInput.value.trim() || !phoneInput.value.trim()) return alert("Ism va telefonni kiriting.");
+      const g = getGuests();
       const payload = JSON.stringify({
-        tour: `${selectedTour.nameLat} (${selectedTour.daysLat.split("•")[0].trim()})`,
+        tour: selectedTour.name,
         date: dateInput.value,
-        guests,
-        price: `$${selectedTour.price * guests}`,
-        name: customerName,
-        phone: customerPhone,
+        guests: g,
+        price: `$${selectedTour.price * g}`,
+        name: nameInput.value.trim(),
+        phone: phoneInput.value.trim(),
       });
-
-      if (tg) {
-        tg.sendData(payload);
-      } else {
-        alert(payload);
-      }
+      if (tg) tg.sendData(payload); else alert(payload);
     });
   </script>
 </body>
