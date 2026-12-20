@@ -13,12 +13,10 @@
       --muted: var(--tg-theme-hint-color, #64748b);
       --accent: var(--tg-theme-button-color, #0284c7);
       --accent-text: var(--tg-theme-button-text-color, #ffffff);
-      --border: rgba(15, 23, 42, 0.1);
+      --border: rgba(15, 23, 42, 0.12);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -28,10 +26,7 @@
       color: var(--text);
     }
 
-    .app {
-      max-width: 480px;
-      margin: 0 auto;
-    }
+    .app { max-width: 480px; margin: 0 auto; }
 
     .hero {
       position: relative;
@@ -44,42 +39,17 @@
       margin-bottom: 14px;
     }
 
-    .hero::after {
-      content: "";
-      position: absolute;
-      right: -30px;
-      bottom: -30px;
-      width: 140px;
-      height: 140px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-    }
-
     .badge {
       display: inline-flex;
-      align-items: center;
-      gap: 6px;
       font-size: 12px;
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      backdrop-filter: blur(6px);
+      background: rgba(255, 255, 255, 0.2);
     }
 
-    .hero h1 {
-      margin: 12px 0 6px;
-      font-size: 26px;
-      letter-spacing: -0.02em;
-    }
-
-    .hero p {
-      margin: 0;
-      font-size: 14px;
-      line-height: 1.45;
-      color: rgba(255, 255, 255, 0.92);
-    }
+    .hero h1 { margin: 12px 0 6px; font-size: 26px; }
+    .hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.92); }
 
     .section {
       background: var(--card);
@@ -87,22 +57,17 @@
       border-radius: 20px;
       padding: 16px;
       margin-bottom: 12px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
     }
 
     .section-title {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
       color: var(--muted);
       margin: 0 0 12px;
     }
 
-    .tours {
-      display: grid;
-      gap: 10px;
-    }
+    .tours { display: grid; gap: 10px; }
 
     .tour-card {
       width: 100%;
@@ -117,35 +82,16 @@
       background: transparent;
       color: var(--text);
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-    }
-
-    .tour-card:active {
-      transform: scale(0.985);
     }
 
     .tour-card.active {
       border-color: var(--accent);
-      background: rgba(2, 132, 199, 0.08);
+      background: rgba(2, 132, 199, 0.1);
     }
 
-    .tour-name {
-      font-size: 15px;
-      font-weight: 700;
-      margin-bottom: 3px;
-    }
-
-    .tour-meta {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .tour-price {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--accent);
-      white-space: nowrap;
-    }
+    .tour-name { font-size: 15px; font-weight: 700; margin-bottom: 3px; }
+    .tour-meta { font-size: 12.5px; color: var(--muted); }
+    .tour-price { font-size: 16px; font-weight: 800; color: var(--accent); }
 
     .grid-2 {
       display: grid;
@@ -169,11 +115,6 @@
       background: var(--bg);
       color: var(--text);
       font-size: 14px;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: var(--accent);
     }
 
     .summary {
@@ -187,16 +128,7 @@
       margin-bottom: 12px;
     }
 
-    .summary-label {
-      font-size: 12.5px;
-      color: var(--muted);
-    }
-
-    .summary-total {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text);
-    }
+    .summary-total { font-size: 20px; font-weight: 800; }
 
     .submit-btn {
       width: 100%;
@@ -208,11 +140,6 @@
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.25);
-    }
-
-    .submit-btn:active {
-      transform: scale(0.99);
     }
   </style>
 </head>
@@ -244,7 +171,7 @@
 
     <div class="summary">
       <div>
-        <div class="summary-label" id="lbl-total">Jami taxminiy summa</div>
+        <div class="tour-meta" id="lbl-total">Jami taxminiy summa</div>
         <div class="summary-total" id="total">$240</div>
       </div>
       <div class="tour-meta" id="selected-short">Samarqand</div>
@@ -305,15 +232,22 @@
 
     const dateInput = document.getElementById("date");
     const guestsInput = document.getElementById("guests");
+    const today = new Date().toISOString().split("T")[0];
     const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
-    dateInput.min = new Date().toISOString().split("T")[0];
+    dateInput.min = today;
     dateInput.value = tomorrow;
 
+    function getGuests() {
+      const n = parseInt(guestsInput.value || "1", 10);
+      return Number.isNaN(n) ? 1 : Math.max(1, Math.min(20, n));
+    }
+
     function updateSummary() {
-      const guests = Math.max(1, Math.min(20, parseInt(guestsInput.value || "1", 10)));
+      const guests = getGuests();
       const total = selectedTour.price * guests;
       document.getElementById("total").textContent = `$${total}`;
-      document.getElementById("selected-short").textContent = lang === "cyrl" ? selectedTour.nameCyrl : selectedTour.nameLat;
+      document.getElementById("selected-short").textContent =
+        lang === "cyrl" ? selectedTour.nameCyrl : selectedTour.nameLat;
     }
 
     function renderTours() {
@@ -348,7 +282,7 @@
         alert(t.needDate);
         return;
       }
-      const guests = Math.max(1, Math.min(20, parseInt(guestsInput.value || "1", 10)));
+      const guests = getGuests();
       const payload = JSON.stringify({
         tour: `${selectedTour.nameLat} (${selectedTour.daysLat.split("•")[0].trim()})`,
         date: dateInput.value,
