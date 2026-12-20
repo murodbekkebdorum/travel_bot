@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>365 Travel</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 16px;
+      background: #f5f7fa;
+      color: #111827;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+    }
+    p {
+      margin: 4px 0 12px;
+      color: #4b5563;
+      font-size: 14px;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 10px;
+      margin-bottom: 4px;
+    }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid #d1d5db;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+    button {
+      width: 100%;
+      margin-top: 16px;
+      padding: 12px;
+      border: none;
+      border-radius: 12px;
+      background: #0284c7;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">365 Travel</h1>
+    <p id="subtitle">Yo‘nalish va sanani tanlang</p>
+
+    <label id="lbl-tour" for="tour">Tur</label>
+    <select id="tour">
+      <option value="Samarqand — 2 kun|$120">Samarqand — 2 kun ($120)</option>
+      <option value="Buxoro — 3 kun|$180">Buxoro — 3 kun ($180)</option>
+      <option value="Xiva — 3 kun|$210">Xiva — 3 kun ($210)</option>
+    </select>
+
+    <label id="lbl-date" for="date">Sana</label>
+    <input id="date" type="date" />
+
+    <button id="submit-btn" type="button">Bron qilish</button>
+  </div>
+
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const lang = params.get("lang") === "cyrl" ? "cyrl" : "lat";
+
+    const i18n = {
+      lat: {
+        subtitle: "Yo‘nalish va sanani tanlang",
+        tour: "Tur",
+        date: "Sana",
+        btn: "Bron qilish",
+        needDate: "Iltimos, sanani tanlang.",
+      },
+      cyrl: {
+        subtitle: "Йўналиш ва санани танланг",
+        tour: "Тур",
+        date: "Сана",
+        btn: "Брон қилиш",
+        needDate: "Илтимос, санани танланг.",
+      },
+    };
+
+    const t = i18n[lang];
+    document.getElementById("subtitle").textContent = t.subtitle;
+    document.getElementById("lbl-tour").textContent = t.tour;
+    document.getElementById("lbl-date").textContent = t.date;
+    document.getElementById("submit-btn").textContent = t.btn;
+
+    document.getElementById("submit-btn").addEventListener("click", () => {
+      const dateVal = document.getElementById("date").value;
+      if (!dateVal) {
+        alert(t.needDate);
+        return;
+      }
+      const [tourName, price] = document.getElementById("tour").value.split("|");
+      const payload = JSON.stringify({
+        tour: tourName,
+        date: dateVal,
+        price: price,
+      });
+
+      if (tg) {
+        tg.sendData(payload);
+      } else {
+        alert(payload);
+      }
+    });
+  </script>
+</body>
+</html>
