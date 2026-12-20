@@ -6,74 +6,251 @@
   <title>365 Travel</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      margin: 0;
-      padding: 16px;
-      background: #f5f7fa;
-      color: #111827;
+    :root {
+      --bg: var(--tg-theme-bg-color, #eef4f8);
+      --card: var(--tg-theme-secondary-bg-color, #ffffff);
+      --text: var(--tg-theme-text-color, #0f172a);
+      --muted: var(--tg-theme-hint-color, #64748b);
+      --accent: var(--tg-theme-button-color, #0284c7);
+      --accent-text: var(--tg-theme-button-text-color, #ffffff);
+      --border: rgba(15, 23, 42, 0.1);
     }
-    .card {
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-    h1 {
-      margin: 0 0 6px;
-      font-size: 22px;
-    }
-    p {
-      margin: 4px 0 12px;
-      color: #4b5563;
-      font-size: 14px;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-top: 10px;
-      margin-bottom: 4px;
-    }
-    select, input {
-      width: 100%;
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #d1d5db;
-      font-size: 15px;
+
+    * {
       box-sizing: border-box;
     }
-    button {
-      width: 100%;
-      margin-top: 16px;
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      background: #0284c7;
-      color: #fff;
-      font-size: 16px;
+
+    body {
+      margin: 0;
+      padding: 14px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    .app {
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-radius: 22px;
+      padding: 20px;
+      color: #ffffff;
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 55%, #0ea5e9 100%);
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.24);
+      margin-bottom: 14px;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      right: -30px;
+      bottom: -30px;
+      width: 140px;
+      height: 140px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
       font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      margin: 12px 0 6px;
+      font-size: 26px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(255, 255, 255, 0.92);
+    }
+
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 0 0 12px;
+    }
+
+    .tours {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tour-card {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 16px;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--text);
       cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tour-card:active {
+      transform: scale(0.985);
+    }
+
+    .tour-card.active {
+      border-color: var(--accent);
+      background: rgba(2, 132, 199, 0.08);
+    }
+
+    .tour-name {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .tour-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .tour-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 13px;
+      border: 1.5px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--accent);
+    }
+
+    .summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+
+    .summary-label {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .summary-total {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 15px 18px;
+      border: none;
+      border-radius: 16px;
+      background: var(--accent);
+      color: var(--accent-text);
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(2, 132, 199, 0.25);
+    }
+
+    .submit-btn:active {
+      transform: scale(0.99);
     }
   </style>
 </head>
 <body>
-  <div class="card">
-    <h1 id="title">365 Travel</h1>
-    <p id="subtitle">Yo‘nalish va sanani tanlang</p>
+  <div class="app">
+    <div class="hero">
+      <div class="badge" id="badge">365 KUN • SAYOHAT</div>
+      <h1>365 Travel</h1>
+      <p id="subtitle">Eng yaxshi yo‘nalishni tanlang va bir zumda bron qiling.</p>
+    </div>
 
-    <label id="lbl-tour" for="tour">Tur</label>
-    <select id="tour">
-      <option value="Samarqand — 2 kun|$120">Samarqand — 2 kun ($120)</option>
-      <option value="Buxoro — 3 kun|$180">Buxoro — 3 kun ($180)</option>
-      <option value="Xiva — 3 kun|$210">Xiva — 3 kun ($210)</option>
-    </select>
+    <div class="section">
+      <div class="section-title" id="tours-title">Yo‘nalishlar</div>
+      <div class="tours" id="tours"></div>
+    </div>
 
-    <label id="lbl-date" for="date">Sana</label>
-    <input id="date" type="date" />
+    <div class="section">
+      <div class="grid-2">
+        <div>
+          <label for="date" id="lbl-date">Jo‘nash sanasi</label>
+          <input id="date" type="date" />
+        </div>
+        <div>
+          <label for="guests" id="lbl-guests">Mehmonlar</label>
+          <input id="guests" type="number" min="1" max="20" value="2" />
+        </div>
+      </div>
+    </div>
 
-    <button id="submit-btn" type="button">Bron qilish</button>
+    <div class="summary">
+      <div>
+        <div class="summary-label" id="lbl-total">Jami taxminiy summa</div>
+        <div class="summary-total" id="total">$240</div>
+      </div>
+      <div class="tour-meta" id="selected-short">Samarqand</div>
+    </div>
+
+    <button class="submit-btn" id="submit-btn" type="button">Bron qilish</button>
   </div>
 
   <script>
@@ -86,40 +263,97 @@
     const params = new URLSearchParams(window.location.search);
     const lang = params.get("lang") === "cyrl" ? "cyrl" : "lat";
 
+    const TOURS = [
+      { id: "sam", nameLat: "Samarqand", nameCyrl: "Самарқанд", daysLat: "2 kun • Registon & Shohi Zinda", daysCyrl: "2 кун • Регистон ва Шоҳи Зинда", price: 120 },
+      { id: "bux", nameLat: "Buxoro", nameCyrl: "Бухоро", daysLat: "3 kun • Ark & Poi Kalyan", daysCyrl: "3 кун • Арк ва Пойи Калон", price: 180 },
+      { id: "khi", nameLat: "Xiva", nameCyrl: "Хива", daysLat: "3 kun • Ichan Qal’a", daysCyrl: "3 кун • Ичан Қалъа", price: 210 },
+    ];
+
     const i18n = {
       lat: {
-        subtitle: "Yo‘nalish va sanani tanlang",
-        tour: "Tur",
-        date: "Sana",
+        badge: "365 KUN • SAYOHAT",
+        subtitle: "Eng yaxshi yo‘nalishni tanlang va bir zumda bron qiling.",
+        toursTitle: "Yo‘nalishlar",
+        date: "Jo‘nash sanasi",
+        guests: "Mehmonlar",
+        total: "Jami taxminiy summa",
         btn: "Bron qilish",
-        needDate: "Iltimos, sanani tanlang.",
+        needDate: "Iltimos, jo‘nash sanasini tanlang.",
       },
       cyrl: {
-        subtitle: "Йўналиш ва санани танланг",
-        tour: "Тур",
-        date: "Сана",
+        badge: "365 КУН • САЁҲАТ",
+        subtitle: "Энг яхши йўналишни танланг ва бир зумда брон қилинг.",
+        toursTitle: "Йўналишлар",
+        date: "Жўнаш санаси",
+        guests: "Меҳмонлар",
+        total: "Жами тахминий сумма",
         btn: "Брон қилиш",
-        needDate: "Илтимос, санани танланг.",
+        needDate: "Илтимос, жўнаш санасини танланг.",
       },
     };
 
     const t = i18n[lang];
+    let selectedTour = TOURS[0];
+
+    document.getElementById("badge").textContent = t.badge;
     document.getElementById("subtitle").textContent = t.subtitle;
-    document.getElementById("lbl-tour").textContent = t.tour;
+    document.getElementById("tours-title").textContent = t.toursTitle;
     document.getElementById("lbl-date").textContent = t.date;
+    document.getElementById("lbl-guests").textContent = t.guests;
+    document.getElementById("lbl-total").textContent = t.total;
     document.getElementById("submit-btn").textContent = t.btn;
 
+    const dateInput = document.getElementById("date");
+    const guestsInput = document.getElementById("guests");
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+    dateInput.min = new Date().toISOString().split("T")[0];
+    dateInput.value = tomorrow;
+
+    function updateSummary() {
+      const guests = Math.max(1, Math.min(20, parseInt(guestsInput.value || "1", 10)));
+      const total = selectedTour.price * guests;
+      document.getElementById("total").textContent = `$${total}`;
+      document.getElementById("selected-short").textContent = lang === "cyrl" ? selectedTour.nameCyrl : selectedTour.nameLat;
+    }
+
+    function renderTours() {
+      const container = document.getElementById("tours");
+      container.innerHTML = "";
+      TOURS.forEach((tour) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `tour-card ${tour.id === selectedTour.id ? "active" : ""}`;
+        btn.innerHTML = `
+          <div>
+            <div class="tour-name">${lang === "cyrl" ? tour.nameCyrl : tour.nameLat}</div>
+            <div class="tour-meta">${lang === "cyrl" ? tour.daysCyrl : tour.daysLat}</div>
+          </div>
+          <div class="tour-price">$${tour.price}</div>
+        `;
+        btn.addEventListener("click", () => {
+          selectedTour = tour;
+          renderTours();
+          updateSummary();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    guestsInput.addEventListener("input", updateSummary);
+    renderTours();
+    updateSummary();
+
     document.getElementById("submit-btn").addEventListener("click", () => {
-      const dateVal = document.getElementById("date").value;
-      if (!dateVal) {
+      if (!dateInput.value) {
         alert(t.needDate);
         return;
       }
-      const [tourName, price] = document.getElementById("tour").value.split("|");
+      const guests = Math.max(1, Math.min(20, parseInt(guestsInput.value || "1", 10)));
       const payload = JSON.stringify({
-        tour: tourName,
-        date: dateVal,
-        price: price,
+        tour: `${selectedTour.nameLat} (${selectedTour.daysLat.split("•")[0].trim()})`,
+        date: dateInput.value,
+        guests,
+        price: `$${selectedTour.price * guests}`,
       });
 
       if (tg) {
