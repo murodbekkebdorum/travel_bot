@@ -287,9 +287,40 @@
 
     function mediaTag(t, cls) {
       const fb = makeFallback(t.title, t.country);
-      if (!t.media) return `<img class="${cls}" src="${fb}" alt="${t.title}">`;
-      if (t.type === "video") return `<video class="${cls}" src="${t.media}" autoplay loop muted playsinline poster="${fb}"></video>`;
-      return `<img class="${cls}" src="${t.media}" onerror="this.src='${fb}'" alt="${t.title}">`;
+      let raw = (t.media || "").trim();
+      if (!raw) return `<img class="${cls}" src="${fb}" alt="${t.title}">`;
+
+      if (t.type === "video" || /\.(mp4|webm|mov)(\?|$)/i.test(raw)) {
+        return `<video class="${cls}" src="${raw}" autoplay loop muted playsinline poster="${fb}"></video>`;
+      }
+
+      if (!/^https?:\/\//i.test(raw) && !raw.startsWith("data:") && !raw.startsWith("images/")) {
+        raw = "images/" + raw.replace(/^\/+/, "");
+      }
+
+      const baseNoExt = raw.replace(/\.(jpe?g|png|webp)(\?.*)?$/i, "");
+      const candidates = [
+        raw,
+        `${baseNoExt}.jpeg`,
+        `${baseNoExt}.jpg`,
+        `${baseNoExt}.png`,
+        `${baseNoExt}.webp`,
+        fb,
+      ].filter((v, i, arr) => arr.indexOf(v) === i);
+
+      return `
+        <img class="${cls}" src="${candidates[0]}" alt="${t.title}"
+          data-fallbacks='${JSON.stringify(candidates.slice(1)).replace(/'/g, "'")}'
+          onerror="
+            const list = JSON.parse(this.dataset.fallbacks || '[]');
+            if (list.length) {
+              this.src = list.shift();
+              this.dataset.fallbacks = JSON.stringify(list);
+            } else {
+              this.onerror = null;
+            }
+          ">
+      `;
     }
 
     let state = {
@@ -375,7 +406,6 @@
       });
     }
 
-    // 35% ustama yo'q: faqat narx * odam soni
     function calcTotal(tour, guests) {
       return tour.price * guests;
     }
