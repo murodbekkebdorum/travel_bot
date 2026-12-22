@@ -69,6 +69,7 @@
       justify-content: center;
       color: var(--muted);
       font-size: 13px;
+      overflow: hidden;
     }
     .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
@@ -115,30 +116,60 @@
 
   <script>
     const tg = window.Telegram && window.Telegram.WebApp ? window.Telegram.WebApp : null;
-    if (tg) tg.ready();
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
 
     let TOURS = [];
     let activeTab = "tours";
     let activeTour = null;
+    let loadError = "";
 
     const state = {
       search: "",
-      favs: JSON.parse(localStorage.getItem("365_favs") || "[]"),
-      orders: JSON.parse(localStorage.getItem("365_orders") || "[]")
+      favs: loadJsonArray("365_favs"),
+      orders: loadJsonArray("365_orders")
     };
+
+    function loadJsonArray(key) {
+      try {
+        const val = JSON.parse(localStorage.getItem(key) || "[]");
+        return Array.isArray(val) ? val.map(String) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&")
+        .replace(/</g, "<")
+        .replace(/>/g, ">")
+        .replace(/"/g, """)
+        .replace(/'/g, "'");
+    }
 
     function cleanPrice(val) {
       const m = String(val ?? "").match(/[0-9]+(?:[.,][0-9]+)?/);
       return m ? m[0] : "0";
     }
 
+    function isSafeUrl(url) {
+      return /^https?:\/\//i.test(url) || url.startsWith("./") || /^[a-zA-Z0-9_./-]+$/.test(url);
+    }
+
     function imageCandidates(tour) {
       const list = [];
-      if (tour.image_url) list.push(String(tour.image_url));
+      if (tour.image_url && /^https?:\/\//i.test(tour.image_url)) {
+        list.push(tour.image_url);
+      }
       if (tour.image) {
         const img = String(tour.image).replace(/^\/+/, "");
-        list.push("./" + img);
-        list.push(img);
+        if (isSafeUrl(img)) {
+          list.push("./" + img);
+          list.push(img);
+        }
       }
       return [...new Set(list.filter(Boolean))];
     }
@@ -168,26 +199,33 @@
       }
     }
 
-    function mediaTag(tour, altText) {
-      const candidates = imageCandidates(tour);
-      if (!candidates.length) return "Rasm yo'q";
-      const first = candidates[0];
-      const rest = JSON.stringify(candidates.slice(1)).replace(/"/g, """);
-      return `<img src="${first}" alt="${altText}" data-fallbacks="${rest}" onerror="handleImgError(this)" />`;
-    }
+    function createThumbElement(tour, extraClass = "") {
+      const wrap = document.createElement("div");
+      wrap.className = `thumb ${extraClass}`.trim();
 
-    window.handleImgError = function (img) {
-      try {
-        const rest = JSON.parse(img.dataset.fallbacks || "[]");
-        if (rest.length > 0) {
-          const next = rest.shift();
-          img.dataset.fallbacks = JSON.stringify(rest);
-          img.src = next;
+      const candidates = imageCandidates(tour);
+      if (!candidates.length) {
+        wrap.textContent = "Rasm yo'q";
+        return wrap;
+      }
+
+      const img = document.createElement("img");
+      img.alt = tour.title;
+      let idx = 0;
+
+      const tryNext = () => {
+        if (idx >= candidates.length) {
+          wrap.textContent = "Rasm yuklanmadi";
           return;
         }
-      } catch (e) {}
-      img.parentElement.textContent = "Rasm yuklanmadi";
-    };
+        img.src = candidates[idx++];
+      };
+
+      img.onerror = tryNext;
+      tryNext();
+      wrap.appendChild(img);
+      return wrap;
+    }
 
     function filteredTours() {
       const q = state.search.trim().toLowerCase();
@@ -204,34 +242,54 @@
     function render() {
       const list = filteredTours();
       const el = document.getElementById("content");
+      el.innerHTML = "";
+
       if (!list.length) {
-        el.innerHTML = `<div class="empty">${activeTab === "favs" ? "Saqlangan turlar yo'q." : "Hozircha turlar topilmadi."}</div>`;
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        if (activeTab === "favs") {
+          empty.textContent = "Saqlangan turlar yo'q.";
+        } else if (loadError) {
+          empty.textContent = loadError;
+        } else {
+          empty.textContent = "Hozircha turlar topilmadi.";
+        }
+        el.appendChild(empty);
         return;
       }
 
-      el.innerHTML = `<div class="grid">${list.map(t => {
+      const grid = document.createElement("div");
+      grid.className = "grid";
+
+      for (const t of list) {
         const isFav = state.favs.includes(t.id);
-        return `
-          <div class="card">
-            <div class="thumb">${mediaTag(t, t.title)}</div>
-            <div class="card-body">
-              <div class="card-title">${t.title}</div>
-              <div class="muted">${t.country}</div>
-              <div class="muted">${t.description}</div>
-              <div class="row">
-                <span class="price-val">$${t.price}</span>
-                <div style="display:flex;gap:6px;">
-                  <button type="button" onclick="toggleFav('${t.id}')">${isFav ? "★" : "☆"}</button>
-                  <button class="primary" type="button" onclick="openDetail('${t.id}')">Batafsil</button>
-                </div>
-              </div>
+        const card = document.createElement("div");
+        card.className = "card";
+        card.appendChild(createThumbElement(t));
+
+        const body = document.createElement("div");
+        body.className = "card-body";
+        body.innerHTML = `
+          <div class="card-title">${escapeHtml(t.title)}</div>
+          <div class="muted">${escapeHtml(t.country)}</div>
+          <div class="muted">${escapeHtml(t.description)}</div>
+          <div class="row">
+            <span class="price-val">$${escapeHtml(t.price)}</span>
+            <div style="display:flex;gap:6px;">
+              <button type="button" class="fav-btn" data-id="${escapeHtml(t.id)}">${isFav ? "★" : "☆"}</button>
+              <button class="primary detail-btn" type="button" data-id="${escapeHtml(t.id)}">Batafsil</button>
             </div>
           </div>
         `;
-      }).join("")}</div>`;
+
+        card.appendChild(body);
+        grid.appendChild(card);
+      }
+
+      el.appendChild(grid);
     }
 
-    window.toggleFav = function (id) {
+    function toggleFav(id) {
       if (state.favs.includes(id)) {
         state.favs = state.favs.filter(x => x !== id);
       } else {
@@ -239,25 +297,50 @@
       }
       localStorage.setItem("365_favs", JSON.stringify(state.favs));
       render();
-    };
+    }
 
-    window.openDetail = function (id) {
+    function openDetail(id) {
       const tour = TOURS.find(x => x.id === id);
       if (!tour) return;
       activeTour = tour;
-      document.getElementById("modal-body").innerHTML = `
-        <div class="thumb" style="border-radius:12px;">${mediaTag(tour, tour.title)}</div>
-        <h2 style="margin:6px 0 0;">${tour.title}</h2>
-        <div class="muted">${tour.country}</div>
-        <div class="price-val">$${tour.price}</div>
-        <div class="muted">${tour.description || "Tavsif yo'q"}</div>
+
+      const modalBody = document.getElementById("modal-body");
+      modalBody.innerHTML = "";
+      modalBody.appendChild(createThumbElement(tour));
+
+      const info = document.createElement("div");
+      info.innerHTML = `
+        <h2 style="margin:6px 0 4px;">${escapeHtml(tour.title)}</h2>
+        <div class="muted">${escapeHtml(tour.country)}</div>
+        <div class="price-val" style="margin:6px 0;">$${escapeHtml(tour.price)}</div>
+        <div class="muted">${escapeHtml(tour.description || "Tavsif yo'q")}</div>
       `;
+      modalBody.appendChild(info);
+
       document.getElementById("detail-modal").classList.add("open");
-    };
+    }
+
+    document.getElementById("content").addEventListener("click", (e) => {
+      const favBtn = e.target.closest(".fav-btn");
+      if (favBtn) {
+        toggleFav(favBtn.dataset.id);
+        return;
+      }
+      const detailBtn = e.target.closest(".detail-btn");
+      if (detailBtn) {
+        openDetail(detailBtn.dataset.id);
+      }
+    });
 
     document.getElementById("close-modal-btn").onclick = () => {
       document.getElementById("detail-modal").classList.remove("open");
     };
+
+    document.getElementById("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") {
+        e.currentTarget.classList.remove("open");
+      }
+    });
 
     document.getElementById("book-btn").onclick = () => {
       if (!activeTour) return;
@@ -292,15 +375,18 @@
     });
 
     async function loadTours() {
+      loadError = "";
       let list = readToursFromUrl();
       if (!list.length) {
         try {
           const res = await fetch("./tours.json?v=" + Date.now(), { cache: "no-store" });
           if (res.ok) {
             list = normalizeTours(await res.json());
+          } else {
+            loadError = `tours.json yuklanmadi (HTTP ${res.status}).`;
           }
         } catch (e) {
-          console.error("tours.json yuklanmadi:", e);
+          loadError = "Tarmoq xatosi: tours.json yuklanmadi.";
         }
       }
       TOURS = list;
