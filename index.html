@@ -5,6 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071b35">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <meta name="app-version" content="20261228-3">
+
   <title>365 Travel</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -575,7 +580,6 @@
     </button>
   </nav>
 
-  <!-- Tur tafsilotlari -->
   <div class="modal" id="detailModal">
     <div class="modal-content">
       <button class="modal-close" data-close="detailModal">×</button>
@@ -583,7 +587,6 @@
     </div>
   </div>
 
-  <!-- Buyurtma oynasi -->
   <div class="modal" id="orderModal">
     <div class="modal-content">
       <button class="modal-close" data-close="orderModal">×</button>
@@ -666,6 +669,7 @@
     let tours = [];
     let activeFilter = "all";
     let selectedTour = null;
+    let isLoading = false;
 
     let favorites = [];
 
@@ -834,6 +838,12 @@
     }
 
     async function loadTours() {
+      if (isLoading) {
+        return;
+      }
+
+      isLoading = true;
+
       tourGrid.innerHTML = `
         <div class="loading-state">
           Sayohat takliflari yuklanmoqda...
@@ -845,7 +855,14 @@
       try {
         const response = await fetch(
           TOURS_URL + "?v=" + Date.now(),
-          { cache: "no-store" }
+          {
+            method: "GET",
+            cache: "no-store",
+            headers: {
+              "Cache-Control": "no-cache",
+              "Pragma": "no-cache"
+            }
+          }
         );
 
         if (!response.ok) {
@@ -858,6 +875,7 @@
           throw new Error("tours.json ro‘yxat shaklida emas.");
         }
 
+        // Faqat serverdan kelgan joriy ro‘yxat ishlatiladi.
         tours = data.filter(item => {
           return item && typeof item === "object";
         });
@@ -885,6 +903,9 @@
 
         document.getElementById("retryButton")
           ?.addEventListener("click", loadTours);
+
+      } finally {
+        isLoading = false;
       }
     }
 
@@ -1002,8 +1023,16 @@
         tourGrid.innerHTML = `
           <div class="empty-state">
             <div style="font-size:35px">🔎</div>
-            <strong>Sayohat topilmadi</strong>
-            <p>Qidiruv so‘zini o‘zgartirib ko‘ring.</p>
+            <strong>
+              ${tours.length === 0
+                ? "Hozircha sayohat takliflari yo‘q"
+                : "Sayohat topilmadi"}
+            </strong>
+            <p>
+              ${tours.length === 0
+                ? "Yangi takliflar tez orada qo‘shiladi."
+                : "Qidiruv so‘zini o‘zgartirib ko‘ring."}
+            </p>
           </div>
         `;
         return;
@@ -1121,7 +1150,6 @@
       document.getElementById(id)?.classList.remove("show");
     }
 
-    // Kartalardagi tugmalar
     tourGrid.addEventListener("click", event => {
       const button = event.target.closest("button[data-action]");
 
@@ -1140,7 +1168,6 @@
       }
     });
 
-    // Buyurtmani botga yuborish
     document.getElementById("orderForm")
       .addEventListener("submit", event => {
         event.preventDefault();
@@ -1196,7 +1223,6 @@
         }
       });
 
-    // Filtr tugmalari
     function setFilter(filter) {
       activeFilter = filter;
 
@@ -1252,7 +1278,6 @@
     document.getElementById("refreshButton")
       .addEventListener("click", loadTours);
 
-    // Modal yopish
     document.querySelectorAll("[data-close]")
       .forEach(button => {
         button.addEventListener("click", () => {
@@ -1269,7 +1294,29 @@
         });
       });
 
-    // Boshlanish
+    // Telegram yoki brauzer sahifaga qaytganda ma'lumotni yangilash.
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) {
+        loadTours();
+      }
+    });
+
+    window.addEventListener("pageshow", () => {
+      loadTours();
+    });
+
+    window.addEventListener("focus", () => {
+      loadTours();
+    });
+
+    // Sahifa ochiq turganida ham har 60 soniyada yangilash.
+    setInterval(() => {
+      if (!document.hidden) {
+        loadTours();
+      }
+    }, 60000);
+
+    // Birinchi yuklash.
     loadTours();
   </script>
 
