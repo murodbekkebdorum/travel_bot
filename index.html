@@ -3,9 +3,9 @@
 <html lang="uz">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#071b35">
-  <title>365 Travel — Sayohat olami</title>
+  <title>365 Travel</title>
 
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
 
@@ -13,13 +13,12 @@
     :root {
       --bg: #071b35;
       --card: #102b4b;
-      --card2: #153657;
-      --text: #ffffff;
+      --card2: #183b5e;
+      --text: #fff;
       --muted: #a9bdd2;
       --blue: #2997ff;
       --green: #19c995;
       --border: rgba(255,255,255,.1);
-      --danger: #ff6577;
     }
 
     * {
@@ -33,10 +32,10 @@
       color: var(--text);
       font-family: Arial, sans-serif;
       min-height: 100vh;
-      padding-bottom: 35px;
+      padding-bottom: 25px;
     }
 
-    button, input, textarea, select {
+    button, input, textarea {
       font: inherit;
     }
 
@@ -45,7 +44,6 @@
     }
 
     .container {
-      width: 100%;
       max-width: 850px;
       margin: auto;
       padding: 16px;
@@ -55,8 +53,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 0 20px;
+      gap: 10px;
+      padding: 10px 0 20px;
     }
 
     .brand {
@@ -68,11 +66,11 @@
     .logo {
       width: 46px;
       height: 46px;
-      border-radius: 15px;
-      background: linear-gradient(135deg, #2997ff, #19c995);
       display: grid;
       place-items: center;
+      border-radius: 14px;
       font-size: 24px;
+      background: linear-gradient(135deg, #2997ff, #19c995);
     }
 
     .brand h1 {
@@ -80,8 +78,8 @@
     }
 
     .brand p {
-      font-size: 12px;
       color: var(--muted);
+      font-size: 12px;
       margin-top: 3px;
     }
 
@@ -89,20 +87,20 @@
       border: 1px solid var(--border);
       background: var(--card);
       color: white;
-      border-radius: 12px;
+      border-radius: 11px;
       padding: 10px 12px;
     }
 
     .hero {
       background: linear-gradient(120deg, #1265b4, #087f83);
-      border-radius: 22px;
-      padding: 24px 20px;
+      border-radius: 20px;
+      padding: 23px 19px;
       margin-bottom: 20px;
     }
 
     .hero h2 {
-      font-size: 25px;
-      line-height: 1.25;
+      font-size: 24px;
+      line-height: 1.3;
       margin-bottom: 9px;
     }
 
@@ -115,30 +113,26 @@
     .search-box {
       display: flex;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 18px;
     }
 
     .search-box input {
       flex: 1;
       min-width: 0;
       background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 13px;
       color: white;
-      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
       outline: none;
     }
 
-    input::placeholder, textarea::placeholder {
-      color: #91a8c0;
-    }
-
     .search-box button {
-      border: 0;
-      border-radius: 13px;
-      padding: 0 16px;
       background: var(--blue);
       color: white;
+      border: 0;
+      border-radius: 12px;
+      padding: 0 15px;
       font-weight: bold;
     }
 
@@ -147,7 +141,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 22px 0 13px;
+      margin: 20px 0 13px;
     }
 
     .section-heading h2 {
@@ -163,8 +157,8 @@
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .filter-button {
@@ -190,26 +184,25 @@
     }
 
     .tour-card {
+      min-width: 0;
+      overflow: hidden;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 17px;
-      overflow: hidden;
-      min-width: 0;
+      border-radius: 16px;
     }
 
-    .tour-image {
+    .tour-image,
+    .image-placeholder {
       width: 100%;
       height: 145px;
-      object-fit: cover;
       display: block;
+      object-fit: cover;
       background: linear-gradient(135deg, #164a72, #147b83);
     }
 
     .image-placeholder {
-      height: 145px;
       display: grid;
       place-items: center;
-      background: linear-gradient(135deg, #164a72, #147b83);
       font-size: 42px;
     }
 
@@ -218,15 +211,15 @@
     }
 
     .tour-country {
-      font-size: 11px;
       color: #67c4ff;
+      font-size: 11px;
       margin-bottom: 6px;
     }
 
     .tour-title {
       font-size: 15px;
-      line-height: 1.35;
-      min-height: 39px;
+      line-height: 1.4;
+      min-height: 40px;
       overflow-wrap: anywhere;
     }
 
@@ -238,7 +231,7 @@
 
     .tour-price {
       color: #5be0b3;
-      font-size: 17px;
+      font-size: 16px;
       font-weight: bold;
       margin-top: 9px;
       overflow-wrap: anywhere;
@@ -252,36 +245,38 @@
 
     .details-button {
       flex: 1;
-      border: 0;
-      border-radius: 10px;
       background: var(--blue);
       color: white;
+      border: 0;
+      border-radius: 9px;
       padding: 10px 5px;
       font-size: 12px;
       font-weight: bold;
     }
 
     .favorite-button {
-      width: 39px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
+      width: 40px;
       background: var(--card2);
+      border: 1px solid var(--border);
+      border-radius: 9px;
       color: white;
       font-size: 18px;
     }
 
-    .empty-state, .loading-state, .error-state {
+    .empty-state,
+    .loading-state,
+    .error-state {
+      grid-column: 1 / -1;
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 15px;
       padding: 25px 15px;
       text-align: center;
       color: var(--muted);
       line-height: 1.6;
-      grid-column: 1 / -1;
     }
 
-    .error-state button, .reload-button {
+    .error-state button {
       margin-top: 12px;
       background: var(--blue);
       color: white;
@@ -294,20 +289,20 @@
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 9px;
-      margin-top: 20px;
+      margin-top: 22px;
     }
 
     .info-box {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 14px;
+      border-radius: 13px;
       text-align: center;
       padding: 14px 5px;
     }
 
     .info-box strong {
       display: block;
-      font-size: 18px;
+      font-size: 21px;
       margin-bottom: 5px;
     }
 
@@ -316,40 +311,16 @@
       font-size: 11px;
     }
 
-    .contact-box {
-      margin-top: 22px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 17px;
-    }
-
-    .contact-box h3 {
-      margin-bottom: 10px;
-    }
-
-    .contact-box p {
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.7;
-    }
-
-    .contact-box a {
-      color: #67c4ff;
-      text-decoration: none;
-    }
-
     .bottom-nav {
       position: sticky;
       bottom: 0;
       z-index: 5;
       display: flex;
       justify-content: space-around;
-      gap: 5px;
       max-width: 850px;
       margin: 20px auto 0;
       padding: 10px;
-      background: rgba(7,27,53,.96);
+      background: rgba(7,27,53,.97);
       border-top: 1px solid var(--border);
     }
 
@@ -357,8 +328,8 @@
       background: transparent;
       border: 0;
       color: var(--muted);
-      padding: 7px 12px;
-      font-size: 12px;
+      padding: 8px 15px;
+      font-size: 13px;
     }
 
     .nav-button.active {
@@ -370,9 +341,9 @@
       position: fixed;
       inset: 0;
       z-index: 20;
-      background: rgba(0,0,0,.75);
+      background: rgba(0,0,0,.76);
       overflow-y: auto;
-      padding: 18px;
+      padding: 15px;
     }
 
     .modal.show {
@@ -380,27 +351,27 @@
     }
 
     .modal-content {
+      position: relative;
       width: 100%;
       max-width: 550px;
       margin: 25px auto;
+      padding: 19px;
       background: #102b4b;
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 18px;
-      position: relative;
+      border-radius: 19px;
     }
 
     .modal-close {
       position: absolute;
-      right: 13px;
+      right: 12px;
       top: 12px;
-      border: 0;
-      background: var(--card2);
-      color: white;
       width: 35px;
       height: 35px;
+      background: var(--card2);
+      color: white;
+      border: 0;
       border-radius: 50%;
-      font-size: 20px;
+      font-size: 21px;
     }
 
     .modal-title {
@@ -414,7 +385,7 @@
       width: 100%;
       max-height: 230px;
       object-fit: cover;
-      border-radius: 13px;
+      border-radius: 12px;
       margin: 8px 0 14px;
     }
 
@@ -424,7 +395,7 @@
       line-height: 1.65;
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      margin: 12px 0;
+      margin: 13px 0;
     }
 
     .detail-price {
@@ -437,7 +408,7 @@
     .primary-button {
       width: 100%;
       border: 0;
-      border-radius: 12px;
+      border-radius: 11px;
       background: var(--green);
       color: #062b25;
       font-weight: bold;
@@ -451,17 +422,18 @@
 
     .form-group label {
       display: block;
-      font-size: 13px;
       color: var(--muted);
+      font-size: 13px;
       margin-bottom: 7px;
     }
 
-    .form-group input, .form-group textarea {
+    .form-group input,
+    .form-group textarea {
       width: 100%;
       background: #071b35;
       color: white;
       border: 1px solid var(--border);
-      border-radius: 11px;
+      border-radius: 10px;
       padding: 13px;
       outline: none;
     }
@@ -472,8 +444,8 @@
     }
 
     .notice {
-      font-size: 12px;
       color: var(--muted);
+      font-size: 12px;
       line-height: 1.5;
       margin-top: 10px;
     }
@@ -487,7 +459,8 @@
         gap: 9px;
       }
 
-      .tour-image, .image-placeholder {
+      .tour-image,
+      .image-placeholder {
         height: 120px;
       }
 
@@ -500,7 +473,7 @@
       }
 
       .tour-price {
-        font-size: 15px;
+        font-size: 14px;
       }
 
       .hero h2 {
@@ -513,7 +486,8 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
       }
 
-      .tour-image, .image-placeholder {
+      .tour-image,
+      .image-placeholder {
         height: 165px;
       }
     }
@@ -521,6 +495,7 @@
 </head>
 
 <body>
+
   <main class="container">
 
     <header>
@@ -531,12 +506,17 @@
           <p>Yil davomida sayohat</p>
         </div>
       </div>
-      <button class="header-button" onclick="loadTours()">↻ Yangilash</button>
+
+      <button class="header-button" id="refreshButton">
+        ↻ Yangilash
+      </button>
     </header>
 
     <section class="hero">
       <h2>Orzuyingizdagi sayohat shu yerdan boshlanadi!</h2>
-      <p>Eng yaxshi sayohat takliflarini ko‘ring va o‘zingizga mos turni tanlang.</p>
+      <p>
+        Eng yaxshi sayohat takliflarini ko‘ring va o‘zingizga mos turni tanlang.
+      </p>
     </section>
 
     <div class="search-box">
@@ -546,7 +526,7 @@
         placeholder="Davlat, shahar yoki mehmonxona..."
         autocomplete="off"
       >
-      <button onclick="applyFilters()">Qidirish</button>
+      <button id="searchButton">Qidirish</button>
     </div>
 
     <div class="section-heading">
@@ -555,12 +535,18 @@
     </div>
 
     <div class="filters" id="filters">
-      <button class="filter-button active" data-filter="all">Barchasi</button>
-      <button class="filter-button" data-filter="favorites">❤️ Saralanganlar</button>
+      <button class="filter-button active" data-filter="all">
+        Barchasi
+      </button>
+      <button class="filter-button" data-filter="favorites">
+        ❤️ Saralanganlar
+      </button>
     </div>
 
     <section class="tour-grid" id="tourGrid">
-      <div class="loading-state">Sayohat takliflari yuklanmoqda...</div>
+      <div class="loading-state">
+        Sayohat takliflari yuklanmoqda...
+      </div>
     </section>
 
     <section class="info-grid">
@@ -573,33 +559,26 @@
         <span>Qulay sayohatlar</span>
       </div>
       <div class="info-box">
-        <strong>📞</strong>
-        <span>Yordam xizmati</span>
+        <strong>🏨</strong>
+        <span>Mehmonxonalar</span>
       </div>
-    </section>
-
-    <section class="contact-box" id="contacts">
-      <h3>📞 Biz bilan bog‘laning</h3>
-      <p>
-        Sayohat bo‘yicha savollaringiz bo‘lsa, bizga murojaat qiling.
-      </p>
-      <p>
-        Telegram: <a href="https://t.me/Travel_365bot" target="_blank">@Travel_365bot</a>
-      </p>
     </section>
 
   </main>
 
   <nav class="bottom-nav">
-    <button class="nav-button active" onclick="showAll()">🏠 Bosh sahifa</button>
-    <button class="nav-button" onclick="showFavorites()">❤️ Saralangan</button>
-    <button class="nav-button" onclick="showContacts()">📞 Aloqa</button>
+    <button class="nav-button active" id="homeButton">
+      🏠 Bosh sahifa
+    </button>
+    <button class="nav-button" id="favoritesButton">
+      ❤️ Saralangan
+    </button>
   </nav>
 
   <!-- Tur tafsilotlari -->
   <div class="modal" id="detailModal">
     <div class="modal-content">
-      <button class="modal-close" onclick="closeModal('detailModal')">×</button>
+      <button class="modal-close" data-close="detailModal">×</button>
       <div id="detailContent"></div>
     </div>
   </div>
@@ -607,30 +586,55 @@
   <!-- Buyurtma oynasi -->
   <div class="modal" id="orderModal">
     <div class="modal-content">
-      <button class="modal-close" onclick="closeModal('orderModal')">×</button>
+      <button class="modal-close" data-close="orderModal">×</button>
 
       <h2 class="modal-title">📝 Buyurtma berish</h2>
       <p id="orderTourName" class="notice"></p>
 
       <form id="orderForm">
+
         <div class="form-group">
           <label for="customerName">Ismingiz</label>
-          <input id="customerName" name="name" type="text" required placeholder="Ismingizni kiriting">
+          <input
+            id="customerName"
+            name="name"
+            type="text"
+            required
+            placeholder="Ismingizni kiriting"
+          >
         </div>
 
         <div class="form-group">
           <label for="customerPhone">Telefon raqamingiz</label>
-          <input id="customerPhone" name="phone" type="tel" required placeholder="+998...">
+          <input
+            id="customerPhone"
+            name="phone"
+            type="tel"
+            required
+            placeholder="+998..."
+          >
         </div>
 
         <div class="form-group">
           <label for="customerPeople">Sayohatchilar soni</label>
-          <input id="customerPeople" name="people" type="number" min="1" max="50" value="1" required>
+          <input
+            id="customerPeople"
+            name="people"
+            type="number"
+            min="1"
+            max="50"
+            value="1"
+            required
+          >
         </div>
 
         <div class="form-group">
-          <label for="customerComment">Qo‘shimcha izoh (ixtiyoriy)</label>
-          <textarea id="customerComment" name="comment" placeholder="Qo‘shimcha savol yoki talablaringiz..."></textarea>
+          <label for="customerComment">Qo‘shimcha izoh</label>
+          <textarea
+            id="customerComment"
+            name="comment"
+            placeholder="Qo‘shimcha savol yoki talablaringiz..."
+          ></textarea>
         </div>
 
         <button type="submit" class="primary-button" id="submitOrder">
@@ -638,8 +642,10 @@
         </button>
 
         <p class="notice">
-          Buyurtma yuborilgach, siz bilan bog‘lanishadi. Buyurtma yuborish hali joy band qilinganini anglatmaydi.
+          Buyurtma yuborilgach, siz bilan bog‘lanishadi.
+          Buyurtma yuborish joy band qilinganini anglatmaydi.
         </p>
+
       </form>
     </div>
   </div>
@@ -647,7 +653,6 @@
   <script>
     "use strict";
 
-    // GitHub'dagi tours.json manzili
     const TOURS_URL =
       "https://raw.githubusercontent.com/murodbekkebdorum/travel_bot/main/tours.json";
 
@@ -665,8 +670,13 @@
     let favorites = [];
 
     try {
-      favorites = JSON.parse(localStorage.getItem("365travel_favorites") || "[]");
-      if (!Array.isArray(favorites)) favorites = [];
+      favorites = JSON.parse(
+        localStorage.getItem("365travel_favorites") || "[]"
+      );
+
+      if (!Array.isArray(favorites)) {
+        favorites = [];
+      }
     } catch {
       favorites = [];
     }
@@ -675,9 +685,24 @@
     const tourCount = document.getElementById("tourCount");
     const searchInput = document.getElementById("searchInput");
 
-    // Matn ichida haqiqiy nom borligini tekshiradi
+    function escapeHTML(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => {
+        const replacements = {
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#039;"
+        };
+
+        return replacements[char];
+      });
+    }
+
     function isMeaningfulText(value) {
-      if (!value || typeof value !== "string") return false;
+      if (!value || typeof value !== "string") {
+        return false;
+      }
 
       const cleaned = value
         .replace(/https?:\/\/\S+/gi, "")
@@ -688,15 +713,19 @@
       return cleaned.length >= 3;
     }
 
-    // E'lon ichidan mazmunli sarlavha topadi
     function extractUsefulTitle(tour) {
-      const source = String(tour.description || tour.raw_text || "");
+      const source = String(
+        tour.description || tour.raw_text || ""
+      );
+
       const lines = source.split(/\r?\n/);
 
       for (const line of lines) {
         const text = line.trim();
 
-        if (!isMeaningfulText(text)) continue;
+        if (!isMeaningfulText(text)) {
+          continue;
+        }
 
         const lower = text.toLowerCase();
 
@@ -723,13 +752,23 @@
       const title = String(tour.title || "").trim();
       const name = String(tour.name || "").trim();
 
-      if (isMeaningfulText(title)) return title;
-      if (isMeaningfulText(name)) return name;
+      if (isMeaningfulText(title)) {
+        return title;
+      }
+
+      if (isMeaningfulText(name)) {
+        return name;
+      }
 
       const extracted = extractUsefulTitle(tour);
-      if (extracted) return extracted;
 
-      if (isMeaningfulText(tour.country)) return tour.country;
+      if (extracted) {
+        return extracted;
+      }
+
+      if (isMeaningfulText(tour.country)) {
+        return tour.country;
+      }
 
       return "Sayohat taklifi";
     }
@@ -739,27 +778,31 @@
         return String(tour.country).trim();
       }
 
-      const title = getTitle(tour);
-      return title || "Yo‘nalish ko‘rsatilmagan";
+      return getTitle(tour);
     }
 
     function getPrice(tour) {
       const price = tour.price ?? tour.prices ?? "";
 
       if (Array.isArray(price)) {
-        return price.length ? price.join(", ") : "Narx so‘rov asosida";
+        return price.length
+          ? price.join(", ")
+          : "Narx so‘rov asosida";
       }
 
-      const value = String(price).trim();
-      return value || "Narx so‘rov asosida";
+      return String(price).trim() || "Narx so‘rov asosida";
     }
 
     function getDate(tour) {
       const date = tour.departure_date || tour.date || "";
 
-      if (!date) return "Sana ko‘rsatilmagan";
+      if (!date) {
+        return "Sana ko‘rsatilmagan";
+      }
 
-      const match = String(date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+      const match = String(date).match(
+        /^(\d{4})-(\d{2})-(\d{2})$/
+      );
 
       if (match) {
         return `${match[3]}.${match[2]}.${match[1]}`;
@@ -773,7 +816,7 @@
         tour.description ||
         tour.raw_text ||
         tour.details ||
-        "Ushbu tur haqida qo‘shimcha ma’lumot hozircha berilmagan."
+        "Ushbu tur haqida qo‘shimcha ma’lumot berilmagan."
       ).trim();
     }
 
@@ -790,10 +833,12 @@
       return "";
     }
 
-    // JSON faylni yuklash
     async function loadTours() {
-      tourGrid.innerHTML =
-        '<div class="loading-state">Sayohat takliflari yuklanmoqda...</div>';
+      tourGrid.innerHTML = `
+        <div class="loading-state">
+          Sayohat takliflari yuklanmoqda...
+        </div>
+      `;
 
       tourCount.textContent = "Yuklanmoqda...";
 
@@ -810,63 +855,43 @@
         const data = await response.json();
 
         if (!Array.isArray(data)) {
-          throw new Error("tours.json ichida ro‘yxat topilmadi.");
+          throw new Error("tours.json ro‘yxat shaklida emas.");
         }
 
-        tours = data.filter(tour => {
-          return tour && typeof tour === "object";
+        tours = data.filter(item => {
+          return item && typeof item === "object";
         });
 
-        renderFilters();
         renderTours();
 
       } catch (error) {
-        console.error("Turlarni yuklashda xatolik:", error);
+        console.error("Turlarni yuklash xatosi:", error);
 
         tourCount.textContent = "Xatolik";
 
         tourGrid.innerHTML = `
           <div class="error-state">
-            <div style="font-size:30px">⚠️</div>
-            <strong>Sayohat takliflarini yuklab bo‘lmadi.</strong>
+            <div style="font-size:32px">⚠️</div>
+            <strong>Sayohatlarni yuklab bo‘lmadi.</strong>
             <p style="margin-top:8px">
-              Internet aloqasini va GitHub'dagi tours.json faylini tekshiring.
+              Internet yoki GitHub faylini tekshiring.
             </p>
             <p style="font-size:11px;margin-top:8px">
               ${escapeHTML(error.message)}
             </p>
-            <button onclick="loadTours()">Qayta yuklash</button>
+            <button id="retryButton">Qayta yuklash</button>
           </div>
         `;
+
+        document.getElementById("retryButton")
+          ?.addEventListener("click", loadTours);
       }
     }
 
-    // Davlat/yo'nalish filtrlarini yaratish
-    function renderFilters() {
-      const filters = document.getElementById("filters");
-
-      filters.innerHTML = `
-        <button class="filter-button ${activeFilter === "all" ? "active" : ""}"
-          data-filter="all">Barchasi</button>
-        <button class="filter-button ${activeFilter === "favorites" ? "active" : ""}"
-          data-filter="favorites">❤️ Saralanganlar</button>
-      `;
-
-      filters.querySelectorAll("button").forEach(button => {
-        button.addEventListener("click", () => {
-          activeFilter = button.dataset.filter;
-
-          filters.querySelectorAll("button").forEach(item => {
-            item.classList.toggle("active", item === button);
-          });
-
-          renderTours();
-        });
-      });
-    }
-
     function matchesTour(tour, query) {
-      if (!query) return true;
+      if (!query) {
+        return true;
+      }
 
       const searchable = [
         getTitle(tour),
@@ -883,28 +908,15 @@
       const query = searchInput.value.trim();
 
       return tours.filter(tour => {
-        const matchesSearch = matchesTour(tour, query);
+        const id = String(tour.id ?? "");
 
-        const matchesFavorite =
+        const searchMatch = matchesTour(tour, query);
+
+        const favoriteMatch =
           activeFilter !== "favorites" ||
-          favorites.includes(String(tour.id));
+          favorites.includes(id);
 
-        return matchesSearch && matchesFavorite;
-      });
-    }
-
-    // HTML matn xavfsizligi
-    function escapeHTML(value) {
-      return String(value ?? "").replace(/[&<>"']/g, char => {
-        const replacements = {
-          "&": "&amp;",
-          "<": "&lt;",
-          ">": "&gt;",
-          '"': "&quot;",
-          "'": "&#039;"
-        };
-
-        return replacements[char];
+        return searchMatch && favoriteMatch;
       });
     }
 
@@ -915,39 +927,59 @@
       const price = getPrice(tour);
       const date = getDate(tour);
       const image = getImage(tour);
-      const isFavorite = favorites.includes(id);
+
+      const favorite = favorites.includes(id);
 
       const imageHTML = image
-        ? `<img class="tour-image"
-             src="${escapeHTML(image)}"
-             alt="${escapeHTML(title)}"
-             loading="lazy"
-             onerror="this.outerHTML='<div class=&quot;image-placeholder&quot;>✈️</div>'">`
-        : `<div class="image-placeholder">✈️</div>`;
+        ? `
+          <img
+            class="tour-image"
+            src="${escapeHTML(image)}"
+            alt="${escapeHTML(title)}"
+            loading="lazy"
+          >
+        `
+        : `
+          <div class="image-placeholder">✈️</div>
+        `;
 
       return `
         <article class="tour-card">
           ${imageHTML}
 
           <div class="tour-content">
-            <div class="tour-country">${escapeHTML(country)}</div>
+            <div class="tour-country">
+              ${escapeHTML(country)}
+            </div>
 
-            <h3 class="tour-title">${escapeHTML(title)}</h3>
+            <h3 class="tour-title">
+              ${escapeHTML(title)}
+            </h3>
 
-            <div class="tour-date">📅 ${escapeHTML(date)}</div>
+            <div class="tour-date">
+              📅 ${escapeHTML(date)}
+            </div>
 
-            <div class="tour-price">${escapeHTML(price)}</div>
+            <div class="tour-price">
+              ${escapeHTML(price)}
+            </div>
 
             <div class="card-actions">
-              <button class="details-button"
-                onclick="openDetails('${escapeHTML(id)}')">
+              <button
+                class="details-button"
+                data-action="details"
+                data-id="${escapeHTML(id)}"
+              >
                 Batafsil
               </button>
 
-              <button class="favorite-button"
-                onclick="toggleFavorite('${escapeHTML(id)}')"
-                aria-label="Saralanganlarga qo‘shish">
-                ${isFavorite ? "❤️" : "♡"}
+              <button
+                class="favorite-button"
+                data-action="favorite"
+                data-id="${escapeHTML(id)}"
+                aria-label="Saralanganlarga qo‘shish"
+              >
+                ${favorite ? "❤️" : "♡"}
               </button>
             </div>
           </div>
@@ -958,15 +990,13 @@
     function renderTours() {
       const visibleTours = getVisibleTours();
 
-      tourCount.textContent = `${visibleTours.length} ta taklif`;
+      tourCount.textContent =
+        `${visibleTours.length} ta taklif`;
 
-      if (activeFilter === "favorites") {
-        document.getElementById("listHeading").textContent =
-          "❤️ Saralangan sayohatlar";
-      } else {
-        document.getElementById("listHeading").textContent =
-          "🌍 Sayohat takliflari";
-      }
+      document.getElementById("listHeading").textContent =
+        activeFilter === "favorites"
+          ? "❤️ Saralangan sayohatlar"
+          : "🌍 Sayohat takliflari";
 
       if (!visibleTours.length) {
         tourGrid.innerHTML = `
@@ -979,16 +1009,19 @@
         return;
       }
 
-      tourGrid.innerHTML = visibleTours.map(createTourCard).join("");
+      tourGrid.innerHTML =
+        visibleTours.map(createTourCard).join("");
+
+      tourGrid.querySelectorAll(".tour-image").forEach(img => {
+        img.addEventListener("error", () => {
+          const placeholder = document.createElement("div");
+          placeholder.className = "image-placeholder";
+          placeholder.textContent = "✈️";
+          img.replaceWith(placeholder);
+        }, { once: true });
+      });
     }
 
-    function applyFilters() {
-      renderTours();
-    }
-
-    searchInput.addEventListener("input", renderTours);
-
-    // Saralanganlarga qo'shish/o'chirish
     function toggleFavorite(id) {
       id = String(id);
 
@@ -1010,9 +1043,10 @@
       renderTours();
     }
 
-    // Tur tafsilotlarini ochish
     function openDetails(id) {
-      const tour = tours.find(item => String(item.id ?? "") === String(id));
+      const tour = tours.find(
+        item => String(item.id ?? "") === String(id)
+      );
 
       if (!tour) {
         alert("Tur topilmadi. Sahifani yangilang.");
@@ -1025,135 +1059,219 @@
       const image = getImage(tour);
 
       const imageHTML = image
-        ? `<img class="detail-image"
-             src="${escapeHTML(image)}"
-             alt="${escapeHTML(title)}"
-             onerror="this.style.display='none'">`
+        ? `
+          <img
+            class="detail-image"
+            src="${escapeHTML(image)}"
+            alt="${escapeHTML(title)}"
+          >
+        `
         : "";
 
       document.getElementById("detailContent").innerHTML = `
-        <h2 class="modal-title">${escapeHTML(title)}</h2>
+        <h2 class="modal-title">
+          ${escapeHTML(title)}
+        </h2>
 
         ${imageHTML}
 
-        <p class="tour-country">${escapeHTML(getCountry(tour))}</p>
+        <p class="tour-country">
+          ${escapeHTML(getCountry(tour))}
+        </p>
 
-        <p class="detail-price">${escapeHTML(getPrice(tour))}</p>
+        <p class="detail-price">
+          ${escapeHTML(getPrice(tour))}
+        </p>
 
-        <p class="tour-date">📅 ${escapeHTML(getDate(tour))}</p>
+        <p class="tour-date">
+          📅 ${escapeHTML(getDate(tour))}
+        </p>
 
-        <div class="detail-description">${escapeHTML(getDescription(tour))}</div>
+        <div class="detail-description">${escapeHTML(
+          getDescription(tour)
+        )}</div>
 
-        <button class="primary-button" onclick="openOrder()">
+        <button class="primary-button" id="orderOpenButton">
           ✈️ Shu turga buyurtma berish
         </button>
       `;
 
-      document.getElementById("detailModal").classList.add("show");
+      document.getElementById("detailModal")
+        .classList.add("show");
+
+      document.getElementById("orderOpenButton")
+        .addEventListener("click", openOrder);
     }
 
-    // Buyurtma oynasi
     function openOrder() {
-      if (!selectedTour) return;
+      if (!selectedTour) {
+        return;
+      }
 
       document.getElementById("orderTourName").textContent =
         "Tanlangan tur: " + getTitle(selectedTour);
 
       closeModal("detailModal");
-      document.getElementById("orderModal").classList.add("show");
+
+      document.getElementById("orderModal")
+        .classList.add("show");
     }
 
     function closeModal(id) {
-      document.getElementById(id).classList.remove("show");
+      document.getElementById(id)?.classList.remove("show");
     }
 
-    // Buyurtmani Telegram botga yuborish
-    document.getElementById("orderForm").addEventListener("submit", event => {
-      event.preventDefault();
+    // Kartalardagi tugmalar
+    tourGrid.addEventListener("click", event => {
+      const button = event.target.closest("button[data-action]");
 
-      if (!selectedTour) {
-        alert("Avval sayohat turini tanlang.");
+      if (!button) {
         return;
       }
 
-      if (!tg) {
-        alert("Buyurtma yuborish uchun Mini App'ni Telegram ichida oching.");
-        return;
+      const id = button.dataset.id;
+
+      if (button.dataset.action === "details") {
+        openDetails(id);
       }
 
-      const name = document.getElementById("customerName").value.trim();
-      const phone = document.getElementById("customerPhone").value.trim();
-      const people = document.getElementById("customerPeople").value;
-      const comment = document.getElementById("customerComment").value.trim();
-
-      if (!name || !phone || Number(people) < 1) {
-        alert("Iltimos, kerakli ma’lumotlarni to‘ldiring.");
-        return;
-      }
-
-      const order = {
-        type: "tour_order",
-        tour_id: String(selectedTour.id ?? ""),
-        tour_title: getTitle(selectedTour),
-        country: getCountry(selectedTour),
-        price: getPrice(selectedTour),
-        departure_date: selectedTour.departure_date || "",
-        name: name,
-        phone: phone,
-        people: Number(people),
-        comment: comment
-      };
-
-      try {
-        tg.sendData(JSON.stringify(order));
-      } catch (error) {
-        console.error("Buyurtma yuborilmadi:", error);
-        alert("Buyurtmani yuborishda xatolik yuz berdi.");
+      if (button.dataset.action === "favorite") {
+        toggleFavorite(id);
       }
     });
 
-    // Pastki menyu
-    function setActiveNav(index) {
-      document.querySelectorAll(".nav-button").forEach((button, i) => {
-        button.classList.toggle("active", i === index);
-      });
-    }
+    // Buyurtmani botga yuborish
+    document.getElementById("orderForm")
+      .addEventListener("submit", event => {
+        event.preventDefault();
 
-    function showAll() {
-      activeFilter = "all";
-      searchInput.value = "";
-      setActiveNav(0);
-      renderFilters();
-      renderTours();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+        if (!selectedTour) {
+          alert("Avval sayohat turini tanlang.");
+          return;
+        }
 
-    function showFavorites() {
-      activeFilter = "favorites";
-      setActiveNav(1);
-      renderFilters();
-      renderTours();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+        if (!tg) {
+          alert(
+            "Buyurtma yuborish uchun Mini App'ni Telegram ichida oching."
+          );
+          return;
+        }
 
-    function showContacts() {
-      setActiveNav(2);
-      document.getElementById("contacts").scrollIntoView({
-        behavior: "smooth"
-      });
-    }
+        const name = document
+          .getElementById("customerName").value.trim();
 
-    // Modal tashqarisiga bosilganda yopish
-    document.querySelectorAll(".modal").forEach(modal => {
-      modal.addEventListener("click", event => {
-        if (event.target === modal) {
-          modal.classList.remove("show");
+        const phone = document
+          .getElementById("customerPhone").value.trim();
+
+        const people = Number(
+          document.getElementById("customerPeople").value
+        );
+
+        const comment = document
+          .getElementById("customerComment").value.trim();
+
+        if (!name || !phone || people < 1 || people > 50) {
+          alert("Ma’lumotlarni to‘g‘ri to‘ldiring.");
+          return;
+        }
+
+        const order = {
+          type: "tour_order",
+          tour_id: String(selectedTour.id ?? ""),
+          tour_title: getTitle(selectedTour),
+          country: getCountry(selectedTour),
+          price: getPrice(selectedTour),
+          departure_date: selectedTour.departure_date || "",
+          name: name,
+          phone: phone,
+          people: people,
+          comment: comment
+        };
+
+        try {
+          tg.sendData(JSON.stringify(order));
+        } catch (error) {
+          console.error("Buyurtma yuborilmadi:", error);
+          alert("Buyurtmani yuborishda xatolik yuz berdi.");
         }
       });
-    });
 
-    // Sahifa ochilganda turlarni yuklash
+    // Filtr tugmalari
+    function setFilter(filter) {
+      activeFilter = filter;
+
+      document.querySelectorAll(".filter-button")
+        .forEach(button => {
+          button.classList.toggle(
+            "active",
+            button.dataset.filter === filter
+          );
+        });
+
+      document.querySelectorAll(".nav-button")
+        .forEach(button => button.classList.remove("active"));
+
+      if (filter === "all") {
+        document.getElementById("homeButton")
+          .classList.add("active");
+      } else {
+        document.getElementById("favoritesButton")
+          .classList.add("active");
+      }
+
+      renderTours();
+    }
+
+    document.getElementById("filters")
+      .addEventListener("click", event => {
+        const button = event.target.closest("[data-filter]");
+
+        if (button) {
+          setFilter(button.dataset.filter);
+        }
+      });
+
+    document.getElementById("homeButton")
+      .addEventListener("click", () => {
+        searchInput.value = "";
+        setFilter("all");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+    document.getElementById("favoritesButton")
+      .addEventListener("click", () => {
+        setFilter("favorites");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+    document.getElementById("searchButton")
+      .addEventListener("click", renderTours);
+
+    searchInput.addEventListener("input", renderTours);
+
+    document.getElementById("refreshButton")
+      .addEventListener("click", loadTours);
+
+    // Modal yopish
+    document.querySelectorAll("[data-close]")
+      .forEach(button => {
+        button.addEventListener("click", () => {
+          closeModal(button.dataset.close);
+        });
+      });
+
+    document.querySelectorAll(".modal")
+      .forEach(modal => {
+        modal.addEventListener("click", event => {
+          if (event.target === modal) {
+            modal.classList.remove("show");
+          }
+        });
+      });
+
+    // Boshlanish
     loadTours();
   </script>
+
 </body>
 </html>
