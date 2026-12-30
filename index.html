@@ -733,6 +733,10 @@ document.getElementById("languageButton")
       currentLanguage === "uz" ? "cyrl" : "uz"
     );
   });
+
+document.addEventListener("DOMContentLoaded", () => {
+  setLanguage(currentLanguage);
+});
   
 /* ======================================================
    NARX VA VALYUTA
