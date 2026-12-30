@@ -37,7 +37,10 @@
       align-items:center; justify-content:center; color:var(--muted);
       font-size:13px; overflow:hidden;
     }
-    .thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+    .thumb img, .thumb video { width:100%; height:100%; object-fit:cover; display:block; }
+    .thumb video { background:#000; }
+    .tour-full-text { white-space:pre-line; line-height:1.55; overflow-wrap:anywhere; }
+    .price-val { white-space:pre-line; }
     .card-body { padding:12px; display:flex; flex-direction:column; gap:8px; flex:1; }
     .card-title { font-weight:700; font-size:16px; }
     .muted { color:var(--muted); font-size:13px; white-space:pre-line; }
@@ -132,9 +135,14 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
-function cleanPrice(value) {
-  const match = String(value ?? "").match(/[0-9]+(?:[.,][0-9]+)?/);
-  return match ? match[0] : "0";
+function cleanPrice(value, fullText = "") {
+  // Narxni aynan berilgan ko'rinishida saqlaymiz: 880$ / 820$ / 610$.
+  const direct = String(value ?? "").trim();
+  if (direct) return direct;
+  const text = String(fullText ?? "");
+  const pattern = /(?:\$\s?\d[\d\s.,]*|€\s?\d[\d\s.,]*|\d[\d\s.,]*\s?(?:\$|€|USD|EUR|евро|доллар(?:ов|а)?|долл\.?))/gi;
+  const found = [...new Set((text.match(pattern) || []).map(x => x.replace(/\s+/g, " ").trim().replace(/[;,]+$/, "")))];
+  return found.join(" / ");
 }
 
 function isSafeUrl(url) {
@@ -160,31 +168,53 @@ function imageCandidates(tour) {
 
 function normalizeTours(rawList) {
   if (!Array.isArray(rawList)) return [];
-  return rawList.map((tour, index) => ({
-    id: String(tour.id ?? `tour_${index}`),
-    title: String(tour.title || tour.name || `Tur ${index + 1}`).trim(),
-    country: String(tour.country || tour.title || tour.name || "").trim(),
-    price: cleanPrice(tour.price),
-    description: String(tour.description || "").trim(),
-    image: String(tour.image || "").trim(),
-    image_url: String(tour.image_url || "").trim()
-  }));
+  return rawList.map((item, index) => {
+    const tour = item && typeof item === "object" ? item : {};
+    const fullText = String(tour.full_text || tour.description || tour.text || "").trim();
+    return {
+      ...tour,
+      id: String(tour.id ?? `tour_${index}`),
+      title: String(tour.title || tour.name || `Tur ${index + 1}`).trim(),
+      country: String(tour.country || tour.title || tour.name || "").trim(),
+      price: cleanPrice(tour.price, fullText),
+      description: String(tour.description || fullText).trim(),
+      full_text: fullText,
+      image: String(tour.image || "").trim(),
+      image_url: String(tour.image_url || "").trim(),
+      video_url: String(tour.video_url || "").trim(),
+      media_type: String(tour.media_type || "").trim(),
+      departure_date: String(tour.departure_date || "").trim()
+    };
+  });
 }
 
 function createThumbElement(tour) {
   const wrap = document.createElement("div");
   wrap.className = "thumb";
-  const candidates = imageCandidates(tour);
 
+  const videoUrl = String(tour.video_url || "").trim();
+  const isVideo = Boolean(videoUrl) || String(tour.media_type || "").toLowerCase() === "video";
+  if (isVideo && videoUrl && /^https?:\/\//i.test(videoUrl)) {
+    const video = document.createElement("video");
+    video.src = videoUrl;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.setAttribute("aria-label", tour.title || "Sayohat videosi");
+    video.onerror = () => { wrap.textContent = "Video yuklanmadi"; };
+    wrap.appendChild(video);
+    return wrap;
+  }
+
+  const candidates = imageCandidates(tour);
   if (!candidates.length) {
-    wrap.textContent = "Rasm yo'q";
+    wrap.textContent = isVideo ? "Video havolasi topilmadi" : "Rasm yo'q";
     return wrap;
   }
 
   const img = document.createElement("img");
   img.alt = tour.title;
   let index = 0;
-
   function tryNext() {
     if (index >= candidates.length) {
       img.remove();
@@ -193,7 +223,6 @@ function createThumbElement(tour) {
     }
     img.src = candidates[index++];
   }
-
   img.onerror = tryNext;
   wrap.appendChild(img);
   tryNext();
@@ -252,14 +281,14 @@ function render() {
 
     const description = document.createElement("div");
     description.className = "muted";
-    description.textContent = tour.description;
+    description.textContent = tour.full_text || tour.description;
 
     const row = document.createElement("div");
     row.className = "row";
 
     const price = document.createElement("span");
     price.className = "price-val";
-    price.textContent = `$${tour.price}`;
+    price.textContent = tour.price || "Narx soʻrov asosida";
 
     const actions = document.createElement("div");
     actions.style.cssText = "display:flex;gap:6px;";
@@ -318,13 +347,21 @@ function openDetail(id) {
   const price = document.createElement("div");
   price.className = "price-val";
   price.style.margin = "6px 0";
-  price.textContent = `$${tour.price}`;
+  price.textContent = tour.price || "Narx soʻrov asosida";
 
   const description = document.createElement("div");
   description.className = "muted";
-  description.textContent = tour.description || "Tavsif yo'q";
+  description.classList.add("tour-full-text");
+  description.textContent = tour.full_text || tour.description || "Tavsif yo'q";
 
-  info.append(title, country, price, description);
+  info.append(title, country);
+  if (tour.departure_date) {
+    const date = document.createElement("div");
+    date.className = "muted";
+    date.textContent = "📅 Uchish sanasi: " + tour.departure_date;
+    info.appendChild(date);
+  }
+  info.append(price, description);
   modalBody.appendChild(info);
   document.getElementById("detail-modal").classList.add("open");
 }
