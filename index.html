@@ -867,7 +867,32 @@ function createImage(tour) {
   img.alt = tour.title;
 
   let index = 0;
+function createMedia(tour) {
+  if (isHttpURL(tour.video_url)) {
+    const wrap = document.createElement("div");
+    wrap.className = "thumb";
 
+    const video = document.createElement("video");
+    video.src = tour.video_url;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.muted = true;
+    video.style.width = "100%";
+    video.style.height = "100%";
+    video.style.objectFit = "cover";
+
+    video.onerror = () => {
+      wrap.replaceChildren();
+      wrap.textContent = "Video yuklanmadi";
+    };
+
+    wrap.appendChild(video);
+    return wrap;
+  }
+
+  return createImage(tour);
+}
   function tryNext() {
     if (index >= candidates.length) {
       img.remove();
