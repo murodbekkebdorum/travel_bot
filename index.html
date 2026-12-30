@@ -1065,18 +1065,16 @@ function openDetails(id) {
   const modalBody = document.getElementById("modalBody");
   modalBody.replaceChildren();
 
-  if (isHttpURL(tour.video_url)) {
-    const video = document.createElement("video");
-    video.src = tour.video_url;
-    video.controls = true;
-    video.playsInline = true;
-    video.style.width = "100%";
-    video.style.maxHeight = "230px";
-    video.style.borderRadius = "13px";
-    modalBody.appendChild(video);
-  } else {
-    modalBody.appendChild(createImage(tour));
-  }
+  const media = createMedia(tour);
+
+media.style.height = "210px";
+media.style.borderRadius = "13px";
+
+if (media.querySelector("video")) {
+  media.querySelector("video").style.maxHeight = "210px";
+}
+
+modalBody.appendChild(media);
 
   const title = document.createElement("h2");
   title.className = "modal-title";
