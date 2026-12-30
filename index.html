@@ -1101,7 +1101,11 @@ const searchCyrillic = latinToCyrillic(query).toLowerCase();
       tour.full_text
     ].join(" ").toLowerCase();
 
-    return searchable.includes(query);
+    return (
+  searchable.includes(query) ||
+  searchable.includes(searchLatin) ||
+  searchable.includes(searchCyrillic)
+);
   });
 }
 
