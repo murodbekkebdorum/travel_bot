@@ -776,7 +776,10 @@ function normalizeTours(data) {
     ).trim(),
 
     country: String(tour.country || "").trim(),
-    price: cleanPrice(tour.price),
+    price: cleanPrice(
+  tour.price,
+  tour.full_text || tour.description || tour.text || ""
+),
 
     description: String(
       tour.description || tour.full_text || ""
