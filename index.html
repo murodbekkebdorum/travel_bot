@@ -1117,15 +1117,17 @@ function createTourCard(tour) {
 
   const title = document.createElement("div");
   title.className = "card-title";
-  title.textContent = tour.title;
+  title.textContent = displayText(tour.title);
 
   const country = document.createElement("div");
   country.className = "muted";
-  country.textContent = tour.country || "Yo‘nalish";
+  country.textContent = displayText(
+    tour.country || "Yo‘nalish"
+  );
 
   const summary = document.createElement("div");
   summary.className = "summary";
-  summary.textContent = shortInfo(tour);
+  summary.textContent = displayText(shortInfo(tour));
 
   const bottom = document.createElement("div");
   bottom.className = "card-bottom";
@@ -1149,7 +1151,8 @@ function createTourCard(tour) {
   details.type = "button";
   details.className = "btn btn-primary details";
   details.dataset.id = tour.id;
-  details.textContent = "Batafsil";
+  details.textContent =
+    currentLanguage === "cyrl" ? "Батафсил" : "Batafsil";
 
   actions.append(fav, details);
   bottom.append(price, actions);
