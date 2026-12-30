@@ -1256,10 +1256,11 @@ modalBody.appendChild(media);
 
   const description = document.createElement("div");
   description.className = "modal-description";
-  description.textContent =
-    tour.full_text ||
-    tour.description ||
-    "Tavsif mavjud emas.";
+  description.textContent = displayText(
+  tour.full_text ||
+  tour.description ||
+  "Tavsif mavjud emas."
+);
 
   modalBody.append(
     title,
