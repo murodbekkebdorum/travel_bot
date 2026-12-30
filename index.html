@@ -863,6 +863,33 @@ function createImage(tour) {
     return wrap;
   }
 
+  function createMedia(tour) {
+  if (tour.video_url && /^https?:\/\//i.test(tour.video_url)) {
+    const wrap = document.createElement("div");
+    wrap.className = "thumb";
+
+    const video = document.createElement("video");
+    video.src = tour.video_url;
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "metadata";
+    video.muted = true;
+    video.style.width = "100%";
+    video.style.height = "100%";
+    video.style.objectFit = "cover";
+
+    video.onerror = () => {
+      wrap.replaceChildren();
+      wrap.textContent = "Video yuklanmadi";
+    };
+
+    wrap.appendChild(video);
+    return wrap;
+  }
+
+  return createImage(tour);
+}
+  
   const img = document.createElement("img");
   img.alt = tour.title;
 
