@@ -1087,6 +1087,9 @@ function getFilteredTours() {
 
   const query = state.search.trim().toLowerCase();
 
+const searchLatin = cyrillicToLatin(query).toLowerCase();
+const searchCyrillic = latinToCyrillic(query).toLowerCase();
+
   if (!query) return list;
 
   return list.filter(tour => {
