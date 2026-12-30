@@ -887,30 +887,74 @@ function createImage(tour) {
 
 
 /* ======================================================
-   RASM VA VIDEO
+   RASM ELEMENTI
+====================================================== */
+
+function createImage(tour) {
+  const wrap = document.createElement("div");
+  wrap.className = "thumb";
+
+  const candidates = imageCandidates(tour);
+
+  if (!candidates.length) {
+    wrap.textContent = "🌍 365 Travel";
+    return wrap;
+  }
+
+  const img = document.createElement("img");
+  img.alt = tour.title || "365 Travel";
+
+  let index = 0;
+
+  function tryNext() {
+    if (index >= candidates.length) {
+      img.remove();
+      wrap.textContent = "Rasm yuklanmadi";
+      return;
+    }
+
+    img.src = candidates[index++];
+  }
+
+  img.onerror = tryNext;
+
+  wrap.appendChild(img);
+  tryNext();
+
+  return wrap;
+}
+
+
+/* ======================================================
+   VIDEO VA RASM ELEMENTI
 ====================================================== */
 
 function createMedia(tour) {
-  if (tour.video_url && isHttpURL(tour.video_url)) {
+  const videoUrl = tour.video_url || "";
+
+  if (videoUrl && /^https?:\/\//i.test(videoUrl)) {
     const wrap = document.createElement("div");
     wrap.className = "thumb";
 
     const video = document.createElement("video");
-    video.src = tour.video_url;
+
+    video.src = videoUrl;
     video.controls = true;
     video.playsInline = true;
     video.preload = "metadata";
     video.muted = true;
+
     video.style.width = "100%";
     video.style.height = "100%";
     video.style.objectFit = "cover";
 
-    video.onerror = () => {
+    video.onerror = function () {
       wrap.replaceChildren();
       wrap.textContent = "Video yuklanmadi";
     };
 
     wrap.appendChild(video);
+
     return wrap;
   }
 
