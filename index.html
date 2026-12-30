@@ -626,12 +626,24 @@ function escapeHTML(value) {
    NARX VA VALYUTA
 ====================================================== */
 
-function cleanPrice(value) {
-  if (Array.isArray(value)) {
-    return value.join(" / ");
+function cleanPrice(value, fullText = "") {
+  const direct = String(value ?? "").trim();
+
+  if (direct && direct.toLowerCase() !== "narx so‘rov asosida") {
+    return direct;
   }
 
-  return String(value ?? "").trim() || "Narx so‘rov asosida";
+  const pattern =
+    /(?:[$€]\s*\d[\d\s.,]*|\d[\d\s.,]*\s*(?:\$|€|USD|EUR|dollar(?:s)?|доллар(?:ов|а)?|долл\.?|евро))/gi;
+
+  const found = [
+    ...new Set(
+      (String(fullText).match(pattern) || [])
+        .map(x => x.replace(/\s+/g, " ").trim())
+    )
+  ];
+
+  return found.length ? found.join(" / ") : "Narx so‘rov asosida";
 }
 
 function parsePrice(value) {
