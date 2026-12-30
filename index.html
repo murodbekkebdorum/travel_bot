@@ -593,6 +593,9 @@ let usdRate = 0;
 let usdRateDate = "";
 let loadingTours = false;
 
+let currentLanguage =
+  localStorage.getItem("365_language") || "uz";
+
 const state = {
   search: "",
   favorites: loadLocalArray("365_favs")
