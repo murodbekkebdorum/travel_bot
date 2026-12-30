@@ -631,6 +631,110 @@ function escapeHTML(value) {
 }
 
 /* ======================================================
+   LOTINCHA VA KIRILLCHA
+====================================================== */
+
+function latinToCyrillic(text) {
+  let s = String(text ?? "");
+
+  const pairs = [
+    [/o‘|oʻ|o'/gi, "ў"],
+    [/g‘|gʻ|g'/gi, "ғ"],
+    [/shch/gi, "щ"],
+    [/yo/gi, "ё"],
+    [/yu/gi, "ю"],
+    [/ya/gi, "я"],
+    [/sh/gi, "ш"],
+    [/ch/gi, "ч"],
+    [/ts/gi, "ц"]
+  ];
+
+  for (const [pattern, replacement] of pairs) {
+    s = s.replace(pattern, match =>
+      match === match.toUpperCase()
+        ? replacement.toUpperCase()
+        : replacement
+    );
+  }
+
+  const map = {
+    a:"а", b:"б", d:"д", e:"е", f:"ф",
+    g:"г", h:"ҳ", i:"и", j:"ж", k:"к",
+    l:"л", m:"м", n:"н", o:"о", p:"п",
+    q:"қ", r:"р", s:"с", t:"т", u:"у",
+    v:"в", x:"х", y:"й", z:"з"
+  };
+
+  return [...s].map(char => {
+    const lower = char.toLowerCase();
+    const converted = map[lower];
+
+    if (!converted) return char;
+
+    return char === char.toUpperCase()
+      ? converted.toUpperCase()
+      : converted;
+  }).join("");
+}
+
+function cyrillicToLatin(text) {
+  const map = {
+    "а":"a", "б":"b", "в":"v", "г":"g",
+    "д":"d", "е":"e", "ё":"yo", "ж":"j",
+    "з":"z", "и":"i", "й":"y", "к":"k",
+    "л":"l", "м":"m", "н":"n", "о":"o",
+    "п":"p", "р":"r", "с":"s", "т":"t",
+    "у":"u", "ф":"f", "х":"x", "ц":"ts",
+    "ч":"ch", "ш":"sh", "щ":"shch",
+    "ъ":"", "ь":"", "э":"e", "ю":"yu",
+    "я":"ya", "ў":"o‘", "қ":"q",
+    "ғ":"g‘", "ҳ":"h"
+  };
+
+  return [...String(text ?? "")].map(char => {
+    const lower = char.toLowerCase();
+    const converted = map[lower];
+
+    if (converted === undefined) return char;
+
+    return char === char.toUpperCase()
+      ? converted.toUpperCase()
+      : converted;
+  }).join("");
+}
+
+function displayText(value) {
+  return currentLanguage === "cyrl"
+    ? latinToCyrillic(value)
+    : cyrillicToLatin(value);
+}
+
+function setLanguage(language) {
+  currentLanguage = language;
+  localStorage.setItem("365_language", language);
+
+  const button = document.getElementById("languageButton");
+
+  if (button) {
+    button.textContent =
+      language === "uz" ? "Кириллча" : "Lotincha";
+  }
+
+  render();
+
+  if (activeTour) {
+    openDetails(activeTour.id);
+  }
+}
+
+document.getElementById("languageButton")
+  .addEventListener("click", () => {
+    setLanguage(
+      currentLanguage === "uz" ? "cyrl" : "uz"
+    );
+  });
+  
+/* ======================================================
    NARX VA VALYUTA
 ====================================================== */
 
