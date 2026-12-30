@@ -1046,7 +1046,7 @@ function createImage(tour) {
 ====================================================== */
 
 function createMedia(tour) {
-  const videoUrl = tour.video_url || "";
+  const videoUrl = String(tour.video_url || "").trim();
 
   if (videoUrl && /^https?:\/\//i.test(videoUrl)) {
     const wrap = document.createElement("div");
@@ -1054,20 +1054,34 @@ function createMedia(tour) {
 
     const video = document.createElement("video");
 
-    video.src = videoUrl;
     video.controls = true;
     video.playsInline = true;
     video.preload = "metadata";
     video.muted = true;
+    video.setAttribute("playsinline", "");
+    video.setAttribute("preload", "metadata");
 
     video.style.width = "100%";
     video.style.height = "100%";
     video.style.objectFit = "cover";
 
+    let errorShown = false;
+
     video.onerror = function () {
+      if (errorShown) return;
+      errorShown = true;
+
       wrap.replaceChildren();
-      wrap.textContent = "Video yuklanmadi";
+
+      const message = document.createElement("div");
+      message.textContent = "Video yuklanmadi";
+      message.style.padding = "20px";
+      message.style.textAlign = "center";
+
+      wrap.appendChild(message);
     };
+
+    video.src = videoUrl;
 
     wrap.appendChild(video);
 
